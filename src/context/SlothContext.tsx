@@ -10,9 +10,10 @@ interface SlothContextType {
   clicksToNextStage: number;
   totalClicks: number;
   fixPosture: () => void;
+  testFixPosture: () => void;
   showNotification: boolean;
   dismissNotification: () => void;
-  triggerNotification: () => void;
+  triggerNotification: (isTest?: boolean) => void;
   celebrating: boolean;
   notificationInterval: number; 
   setNotificationInterval: (minutes: number) => void;
@@ -24,6 +25,7 @@ interface SlothContextType {
   setRandomizationEnabled: (enabled: boolean) => void;
   showFinalCongratulations: boolean;
   dismissFinalCongratulations: () => void;
+  isTestNotification: boolean;
 }
 
 const stageThresholds = {
@@ -68,6 +70,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
   
   const [showNotification, setShowNotification] = useState(false);
+  const [isTestNotification, setIsTestNotification] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [isEvolutionAnimating, setIsEvolutionAnimating] = useState(false);
   const [currentTimer, setCurrentTimer] = useState<NodeJS.Timeout | null>(null);
@@ -110,7 +113,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     
     const timerId = setTimeout(() => {
-      triggerNotification();
+      triggerNotification(false);
     }, timeoutDuration);
     
     setCurrentTimer(timerId);
@@ -153,13 +156,15 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
   
-  const triggerNotification = () => {
+  const triggerNotification = (isTest: boolean = true) => {
+    setIsTestNotification(isTest);
     setShowNotification(true);
     playNotificationSound();
   };
   
   const dismissNotification = () => {
     setShowNotification(false);
+    setIsTestNotification(false);
   };
   
   const fixPosture = () => {
@@ -203,6 +208,15 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
   
+  // New function to handle test notifications without affecting progress
+  const testFixPosture = () => {
+    dismissNotification();
+    toast.success("Notification test successful!", {
+      position: "top-center",
+      duration: 3000,
+    });
+  };
+  
   const resetProgress = () => {
     setStage(1);
     setClicks(0);
@@ -227,6 +241,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         clicksToNextStage,
         totalClicks,
         fixPosture,
+        testFixPosture,
         showNotification,
         dismissNotification,
         triggerNotification,
@@ -241,6 +256,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setRandomizationEnabled,
         showFinalCongratulations,
         dismissFinalCongratulations,
+        isTestNotification,
       }}
     >
       {children}

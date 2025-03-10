@@ -32,6 +32,10 @@ const Settings = () => {
     setRandomizationEnabled(checked);
   };
   
+  const handleTestNotification = () => {
+    triggerNotification(true); // Explicitly mark as test notification
+  };
+  
   return (
     <div className="w-full max-w-md mx-auto">
       <div className="glass rounded-xl overflow-hidden transition-all">
@@ -123,7 +127,7 @@ const Settings = () => {
             
             <Button 
               variant="outline-purple" 
-              onClick={triggerNotification}
+              onClick={handleTestNotification}
               className="w-full"
             >
               Test Notification
