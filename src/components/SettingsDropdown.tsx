@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
@@ -42,7 +41,7 @@ const SettingsDropdown = () => {
         variant="ghost" 
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full bg-white hover:bg-purple-300 hover:text-white group"
+        className="rounded-md bg-white hover:bg-purple-300 hover:text-white group"
       >
         <Settings className="h-5 w-5 text-purple-400 group-hover:text-white" />
       </Button>
