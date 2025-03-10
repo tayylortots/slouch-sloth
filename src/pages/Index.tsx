@@ -9,6 +9,7 @@ import WelcomeScreen from '@/components/WelcomeScreen';
 import Header from '@/components/Header';
 import StartOver from '@/components/StartOver';
 import Clouds from '@/components/Clouds';
+import CongratulationsModal from '@/components/CongratulationsModal';
 
 const Index = () => {
   return (
@@ -50,6 +51,9 @@ const Index = () => {
         
         {/* Welcome screen */}
         <WelcomeScreen />
+        
+        {/* Congratulations Modal */}
+        <CongratulationsModal />
       </div>
     </SlothProvider>
   );

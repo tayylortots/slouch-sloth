@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -22,6 +21,8 @@ interface SlothContextType {
   resetProgress: () => void;
   randomizationEnabled: boolean;
   setRandomizationEnabled: (enabled: boolean) => void;
+  showFinalCongratulations: boolean;
+  dismissFinalCongratulations: () => void;
 }
 
 const stageThresholds = {
@@ -35,7 +36,6 @@ const stageThresholds = {
 const SlothContext = createContext<SlothContextType | undefined>(undefined);
 
 export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Initialize state from localStorage if available
   const [stage, setStage] = useState<SlothStage>(() => {
     const savedStage = localStorage.getItem('slothStage');
     return savedStage ? Number(savedStage) as SlothStage : 1;
@@ -71,10 +71,14 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isEvolutionAnimating, setIsEvolutionAnimating] = useState(false);
   const [currentTimer, setCurrentTimer] = useState<NodeJS.Timeout | null>(null);
   
-  // Calculate clicks needed for next stage
+  const [showFinalCongratulations, setShowFinalCongratulations] = useState(() => {
+    const hasReachedFinalStage = localStorage.getItem('hasReachedFinalStage');
+    const currentStage = localStorage.getItem('slothStage');
+    return currentStage === '5' && !hasReachedFinalStage;
+  });
+  
   const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
   
-  // Save state to localStorage when it changes
   useEffect(() => {
     localStorage.setItem('slothStage', String(stage));
     localStorage.setItem('slothClicks', String(clicks));
@@ -84,12 +88,10 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('randomizationEnabled', String(randomizationEnabled));
   }, [stage, clicks, totalClicks, notificationInterval, soundEnabled, randomizationEnabled]);
   
-  // Get a random interval between 25 minutes and 2 hours (in minutes)
   const getRandomInterval = () => {
     return Math.floor(Math.random() * (120 - 25 + 1)) + 25; // Random between 25 and 120 minutes
   };
   
-  // Setup notification timer
   useEffect(() => {
     if (currentTimer) {
       clearTimeout(currentTimer);
@@ -117,12 +119,10 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
   }, [notificationInterval, randomizationEnabled, showNotification]);
   
-  // Sound notifications setter
   const setSoundNotifications = (enabled: boolean) => {
     setSoundEnabled(enabled);
   };
   
-  // Play notification sound
   const playNotificationSound = () => {
     if (!soundEnabled) return;
     
@@ -151,44 +151,51 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     
     const newClicks = clicks + 1;
     
-    // Check if evolving to next stage
     if (stage < 5 && newClicks >= stageThresholds[stage]) {
-      // Start evolution animation
       setIsEvolutionAnimating(true);
       
-      // Set timeout to complete evolution after animation
       setTimeout(() => {
         const newStage = (stage + 1) as SlothStage;
         setStage(newStage);
-        setClicks(0); // Reset clicks for new stage
+        setClicks(0);
         setCelebrating(true);
+        
+        if (newStage === 5) {
+          const hasReachedFinalStage = localStorage.getItem('hasReachedFinalStage');
+          if (!hasReachedFinalStage) {
+            setShowFinalCongratulations(true);
+          }
+        }
         
         toast.success(`Sloth evolved to Stage ${newStage}!`, {
           position: "top-center",
           duration: 5000,
         });
         
-        // End celebration after animation
         setTimeout(() => {
           setCelebrating(false);
           setIsEvolutionAnimating(false);
         }, 3000);
-      }, 2000); // Matches animation duration
+      }, 2000);
     } else {
-      // Just increment clicks without evolution
       setClicks(newClicks);
     }
   };
   
-  // Reset all progress
   const resetProgress = () => {
     setStage(1);
     setClicks(0);
     setTotalClicks(0);
+    localStorage.removeItem('hasReachedFinalStage');
     
     toast.success("Your progress has been reset!", {
       position: "top-center",
     });
+  };
+  
+  const dismissFinalCongratulations = () => {
+    setShowFinalCongratulations(false);
+    localStorage.setItem('hasReachedFinalStage', 'true');
   };
   
   return (
@@ -211,6 +218,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         resetProgress,
         randomizationEnabled,
         setRandomizationEnabled,
+        showFinalCongratulations,
+        dismissFinalCongratulations,
       }}
     >
       {children}
