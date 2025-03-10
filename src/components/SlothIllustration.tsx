@@ -4,11 +4,11 @@ import { useSloth } from '@/context/SlothContext';
 
 // Map each stage to its corresponding sloth image filename
 const slothImages = {
-  1: 'Stage 1.png', // Most hunched (stage 1)
-  2: 'Stage 2.png', // Stage 2 (still pretty hunched)
-  3: 'Stage 3.png', // Stage 3 (slightly hunched)
-  4: 'Stage 4.png', // Stage 4 (almost straight)
-  5: 'Stage 5.png'  // Perfect posture (stage 5)
+  1: 'Stage_1.png', // Most hunched (stage 1)
+  2: 'Stage_2.png', // Stage 2 (still pretty hunched)
+  3: 'Stage_3.png', // Stage 3 (slightly hunched)
+  4: 'Stage_4.png', // Stage 4 (almost straight)
+  5: 'Stage_5.png'  // Perfect posture (stage 5)
 };
 
 // Utility function to get correct image path
