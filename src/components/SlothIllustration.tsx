@@ -31,7 +31,7 @@ const SlothIllustration = () => {
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Display the sloth image or error message */}
       <div className="relative">
-        {currentImagePath && !imageError ? (
+        {currentImagePath ? (
           <img 
             src={currentImagePath} 
             alt={`Sloth at posture stage ${stage}`}
