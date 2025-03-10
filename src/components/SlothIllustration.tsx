@@ -36,7 +36,7 @@ const SlothIllustration = () => {
             alt={`Sloth at posture stage ${stage}`}
             className="w-full h-auto max-w-md relative z-10"
             onError={(e) => {
-              console.error('Image failed to load:', e.target.src);
+              console.error('Image failed to load:', (e.target as HTMLImageElement).src);
               setImageError(true);
             }}
           />
