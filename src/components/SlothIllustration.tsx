@@ -3,13 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
 
-// Map each stage to its corresponding sloth image - removed leading slashes
+// Map each stage to its corresponding sloth image - with correct leading slashes
 const slothImages = {
-  1: 'lovable-uploads/Stage 1.png', // Most hunched (stage 1)
-  2: 'lovable-uploads/Stage 2.png', // Stage 2 (still pretty hunched)
-  3: 'lovable-uploads/Stage 3.png', // Stage 3 (slightly hunched)
-  4: 'lovable-uploads/Stage 4.png', // Stage 4 (almost straight)
-  5: 'lovable-uploads/Stage 5.png'  // Perfect posture (stage 5)
+  1: '/lovable-uploads/Stage 1.png', // Most hunched (stage 1)
+  2: '/lovable-uploads/Stage 2.png', // Stage 2 (still pretty hunched)
+  3: '/lovable-uploads/Stage 3.png', // Stage 3 (slightly hunched)
+  4: '/lovable-uploads/Stage 4.png', // Stage 4 (almost straight)
+  5: '/lovable-uploads/Stage 5.png'  // Perfect posture (stage 5)
 };
 
 const SlothIllustration = () => {
