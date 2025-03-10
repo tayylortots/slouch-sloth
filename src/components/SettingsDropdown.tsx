@@ -42,7 +42,7 @@ const SettingsDropdown = () => {
         variant="ghost" 
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full bg-purple-100 hover:bg-purple-200"
+        className="rounded-full bg-white hover:bg-purple-200"
       >
         <Settings className="h-5 w-5 text-purple-400" />
       </Button>
