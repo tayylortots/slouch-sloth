@@ -17,7 +17,7 @@ const Header = ({ className }: HeaderProps) => {
         </Link>
       </div>
       <div className="text-center flex-1">
-        <h1 className="text-2xl font-medium font-montserrat">Slouch Sloth</h1>
+        {/* Removed "Slouch Sloth" text here */}
       </div>
       <div className="w-9"></div> {/* Spacer for balance */}
     </header>
