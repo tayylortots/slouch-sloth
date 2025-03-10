@@ -17,53 +17,53 @@ const SlothIllustration = () => {
   const [imageError, setImageError] = useState(false);
   
   useEffect(() => {
-    // Reset error state and set up image paths when stage changes
+    // Reset error state when stage changes
     setImageError(false);
     
-    // Try different potential paths for the image
+    // Get the filename for the current stage
     const filename = slothImages[stage];
+    
+    // Define possible image paths to try (relative to public directory)
     const paths = [
-      `/lovable-uploads/${filename}`,  // Try the lovable-uploads directory first
-      `/${filename}`                   // Try root directory as fallback
+      `/lovable-uploads/${filename}`,  // Try uploads directory first
+      `/${filename}`                   // Try root as fallback
     ];
     
-    // Load and test the image
-    const img = new Image();
-    let pathIndex = 0;
+    // Try loading the image from each path until one succeeds
+    let currentPathIndex = 0;
     
-    const tryNextPath = () => {
-      if (pathIndex < paths.length) {
-        const path = paths[pathIndex];
-        console.log(`Trying to load image from: ${path}`);
-        img.src = path;
-        pathIndex++;
-      } else {
+    const tryLoadImage = () => {
+      if (currentPathIndex >= paths.length) {
         // All paths failed
         console.error('All image paths failed to load');
         setImageError(true);
         setImageSrc(null);
+        return;
       }
+      
+      const pathToTry = paths[currentPathIndex];
+      console.log(`Trying to load image from: ${pathToTry}`);
+      
+      const img = new Image();
+      
+      img.onload = () => {
+        console.log(`Successfully loaded image from: ${pathToTry}`);
+        setImageSrc(pathToTry);
+        setImageError(false);
+      };
+      
+      img.onerror = () => {
+        console.error(`Failed to load image from: ${pathToTry}`);
+        currentPathIndex++;
+        tryLoadImage(); // Try next path
+      };
+      
+      // Set the src to trigger the load attempt
+      img.src = pathToTry;
     };
     
-    img.onload = () => {
-      console.log(`Successfully loaded image from: ${img.src}`);
-      setImageSrc(img.src);
-      setImageError(false);
-    };
-    
-    img.onerror = () => {
-      console.error(`Failed to load image from: ${img.src}`);
-      tryNextPath();
-    };
-    
-    // Start trying paths
-    tryNextPath();
-    
-    return () => {
-      // Clean up
-      img.onload = null;
-      img.onerror = null;
-    };
+    // Start trying to load the image
+    tryLoadImage();
   }, [stage]);
   
   return (
