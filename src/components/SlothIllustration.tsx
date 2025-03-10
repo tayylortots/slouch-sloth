@@ -4,13 +4,12 @@ import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
 
 // Map each stage to its corresponding sloth image
-// Images should be in the public/lovable-uploads directory
 const slothImages = {
-  1: 'Stage 1.png', // Most hunched (stage 1)
-  2: 'Stage 2.png', // Stage 2 (still pretty hunched)
-  3: 'Stage 3.png', // Stage 3 (slightly hunched)
-  4: 'Stage 4.png', // Stage 4 (almost straight)
-  5: 'Stage 5.png'  // Perfect posture (stage 5)
+  1: '/lovable-uploads/Stage 1.png', // Most hunched (stage 1)
+  2: '/lovable-uploads/Stage 2.png', // Stage 2 (still pretty hunched)
+  3: '/lovable-uploads/Stage 3.png', // Stage 3 (slightly hunched)
+  4: '/lovable-uploads/Stage 4.png', // Stage 4 (almost straight)
+  5: '/lovable-uploads/Stage 5.png'  // Perfect posture (stage 5)
 };
 
 const SlothIllustration = () => {
@@ -23,17 +22,10 @@ const SlothIllustration = () => {
     console.log('Stage changed to:', stage);
   }, [stage]);
   
-  // Get the complete image URL
-  const getImageUrl = (path: string) => {
-    // Ensure the path starts with a slash if it doesn't already
-    return path.startsWith('/') ? path : `/${path}`;
-  };
-  
   const currentImagePath = slothImages[stage];
-  const fullImageUrl = currentImagePath ? getImageUrl(currentImagePath) : '';
   
   // Debug the current stage and image path
-  console.log('Current stage:', stage, 'Image path:', fullImageUrl);
+  console.log('Current stage:', stage, 'Image path:', currentImagePath);
   
   return (
     <div className="relative w-full h-full flex items-center justify-center">
@@ -41,7 +33,7 @@ const SlothIllustration = () => {
       <div className="relative">
         {currentImagePath && !imageError ? (
           <img 
-            src={fullImageUrl} 
+            src={currentImagePath} 
             alt={`Sloth at posture stage ${stage}`}
             className="w-full h-auto max-w-md relative z-10"
             onError={(e) => {
@@ -54,7 +46,7 @@ const SlothIllustration = () => {
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
-              <p className="mt-1 break-all">Attempted URL: {fullImageUrl}</p>
+              <p className="mt-1 break-all">Attempted URL: {currentImagePath}</p>
               <p className="mt-4">Please ensure the images exist in public/lovable-uploads/ directory</p>
             </div>
           </div>
