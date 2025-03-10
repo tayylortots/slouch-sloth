@@ -3,7 +3,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Clouds from '@/components/Clouds';
-import { HelpCircle } from 'lucide-react';
 
 const HomePage = () => {
   const handleShowWelcomeGuide = () => {
@@ -37,9 +36,8 @@ const HomePage = () => {
           
           <Button 
             onClick={handleShowWelcomeGuide}
-            className="bg-purple-200 hover:bg-purple-300 text-purple-500 px-10 py-6 text-lg rounded-full font-semibold flex items-center gap-2"
+            className="bg-purple-300 hover:bg-purple-400 text-white px-10 py-6 text-lg rounded-full font-semibold"
           >
-            <HelpCircle className="h-4 w-4" />
             Show Welcome Guide
           </Button>
         </div>
