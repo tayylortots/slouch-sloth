@@ -48,7 +48,8 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   };
   
   const handleTestNotification = () => {
-    triggerNotification(true); // Explicitly mark as test notification
+    // Will show a toast at the top instead of opening the popup
+    triggerNotification(true);
   };
 
   const handleConfirm = () => {

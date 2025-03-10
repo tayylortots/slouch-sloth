@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -156,7 +157,19 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
   
   const triggerNotification = (isTest: boolean = true) => {
-    setIsTestNotification(isTest);
+    // If it's a test notification, show as toast instead of popup
+    if (isTest) {
+      playNotificationSound();
+      toast.success("Posture Check! Test notification works correctly.", {
+        position: "top-center",
+        duration: 5000,
+        icon: "🦥",
+      });
+      return;
+    }
+    
+    // Regular notification behavior for actual reminders
+    setIsTestNotification(false);
     setShowNotification(true);
     playNotificationSound();
   };
@@ -209,10 +222,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   const testFixPosture = () => {
     dismissNotification();
-    toast.success("Notification test successful!", {
-      position: "top-center",
-      duration: 3000,
-    });
+    // This is now handled directly in triggerNotification for test notifications
   };
   
   const resetProgress = () => {
