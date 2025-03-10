@@ -122,9 +122,9 @@ const Settings = () => {
             </div>
             
             <Button 
-              variant="outline" 
+              variant="outline-purple" 
               onClick={triggerNotification}
-              className="w-full border-sloth-accent/60 text-sloth-primary hover:bg-sloth-accent/20 hover:text-sloth-primary"
+              className="w-full"
             >
               Test Notification
             </Button>

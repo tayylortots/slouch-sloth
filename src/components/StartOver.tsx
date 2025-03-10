@@ -28,8 +28,8 @@ const StartOver = () => {
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button 
-          variant="outline" 
-          className="w-full border-sloth-accent/60 text-sloth-primary hover:bg-sloth-accent/20 hover:text-sloth-primary"
+          variant="outline-purple" 
+          className="w-full"
         >
           <RefreshCcw className="h-4 w-4 mr-2" />
           Start Over
