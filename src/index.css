@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 @tailwind base;
@@ -173,4 +174,15 @@
 /* Improve tooltip contrast */
 .radix-tooltip-content {
   @apply bg-slate-800 text-white border border-slate-700;
+}
+
+/* Fast tooltip animations */
+[data-radix-tooltip-trigger-anchor] [data-state="delayed-open"] {
+  animation-duration: 100ms !important;
+  transition-delay: 0ms !important;
+}
+
+[data-radix-tooltip-content] {
+  animation-duration: 100ms !important;
+  transition-duration: 100ms !important;
 }
