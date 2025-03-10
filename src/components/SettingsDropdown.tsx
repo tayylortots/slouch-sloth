@@ -2,7 +2,7 @@
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
-import { Settings, Bell, Volume2, VolumeX, Shuffle, Check, X } from 'lucide-react';
+import { Settings, Bell, Volume2, VolumeX, Shuffle, Check } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -11,8 +11,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  DialogClose
+  DialogDescription
 } from '@/components/ui/dialog';
 
 interface SettingsDropdownProps {
@@ -78,10 +77,6 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
             <DialogDescription className="sr-only">
               Adjust your notification settings
             </DialogDescription>
-            <DialogClose className="inline-flex h-7 w-7 appearance-none items-center justify-center rounded-md text-sm font-medium opacity-70 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-              <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
-            </DialogClose>
           </DialogHeader>
           
           <div className="pt-4 border-t border-sloth-accent/30 mt-1">
