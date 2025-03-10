@@ -10,6 +10,7 @@ import Clouds from '@/components/Clouds';
 import CongratulationsModal from '@/components/CongratulationsModal';
 import Confetti from '@/components/Confetti';
 import ReminderCountdown from '@/components/ReminderCountdown';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 // Function to preload images to avoid flicker on stage change
 const preloadImages = () => {
@@ -35,37 +36,39 @@ const IndexContent = () => {
   const { celebrating } = useSloth();
   
   return (
-    <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
-      <Clouds />
+    <TooltipProvider>
+      <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
+        <Clouds />
+        
+        <div>
+          <Header />
+        </div>
+        
+        <ReminderCountdown />
       
-      <div>
-        <Header />
+        <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
+          <div className="flex-1 flex flex-col items-center justify-center mb-8 min-h-[300px]">
+            <SlothIllustration />
+          </div>
+          
+          <div className="mb-6">
+            <ProgressTracker />
+          </div>
+          
+          <footer className="text-center text-xs text-sloth-muted pb-4">
+            <p>Slouch Sloth &copy; {new Date().getFullYear()}</p>
+          </footer>
+        </main>
+        
+        <PostureNotification />
+        
+        <WelcomeScreen />
+        
+        <CongratulationsModal />
+        
+        <Confetti active={celebrating} />
       </div>
-      
-      <ReminderCountdown />
-    
-      <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
-        <div className="flex-1 flex flex-col items-center justify-center mb-8 min-h-[300px]">
-          <SlothIllustration />
-        </div>
-        
-        <div className="mb-6">
-          <ProgressTracker />
-        </div>
-        
-        <footer className="text-center text-xs text-sloth-muted pb-4">
-          <p>Slouch Sloth &copy; {new Date().getFullYear()}</p>
-        </footer>
-      </main>
-      
-      <PostureNotification />
-      
-      <WelcomeScreen />
-      
-      <CongratulationsModal />
-      
-      <Confetti active={celebrating} />
-    </div>
+    </TooltipProvider>
   );
 };
 

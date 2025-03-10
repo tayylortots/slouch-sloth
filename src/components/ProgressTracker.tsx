@@ -2,8 +2,14 @@
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Progress } from '@/components/ui/progress';
-import { Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight, InfoIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const ProgressTracker = () => {
   const { stage, clicks, clicksToNextStage, totalClicks } = useSloth();
@@ -27,7 +33,17 @@ const ProgressTracker = () => {
       {/* Current progress */}
       <div className="glass p-5 rounded-xl mb-4">
         <div className="flex justify-between items-center mb-2">
-          <h3 className="font-medium text-sm text-sloth-muted">Current Progress</h3>
+          <div className="flex items-center gap-1">
+            <h3 className="font-medium text-sm text-sloth-muted">Current Progress</h3>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <InfoIcon className="h-4 w-4 text-sloth-muted cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent className="bg-white text-slate-800">
+                <p className="text-xs">Progress is automatically saved</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
           {stage < 5 ? (
             <span className="text-xs font-medium px-2 py-1 rounded-full bg-sloth-accent text-sloth-primary">
               {clicks} / {clicks + clicksToNextStage} clicks
