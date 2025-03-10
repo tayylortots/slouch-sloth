@@ -49,6 +49,13 @@ const SlothIllustration = () => {
     setImageError(true);
   };
   
+  // Determine the appropriate size class based on the stage
+  const getImageSizeClass = () => {
+    return stage === 1 
+      ? "w-full h-auto max-w-xs" // Original size for stage 1
+      : "w-full h-auto max-w-[187.5px]"; // Reduced by 25% for stages 2-5
+  };
+  
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       <div className="relative">
@@ -56,11 +63,11 @@ const SlothIllustration = () => {
           <img 
             src={imageSrc} 
             alt={`Sloth at posture stage ${stage}`}
-            className="w-full h-auto max-w-[187.5px]" /* Reduced by 25% from max-w-xs (250px) */
+            className={getImageSizeClass()}
             onError={handleImageError}
           />
         ) : (
-          <div className="w-full h-64 max-w-[187.5px] flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
+          <div className={`h-64 flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4 ${getImageSizeClass()}`}>
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
