@@ -2,7 +2,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import SlothSVG from '@/components/SlothSVG';
 
 const CloudSVG = () => (
   <svg width="140" height="69" viewBox="0 0 140 69" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,13 +20,8 @@ const HomePage = () => {
         <CloudSVG />
       </div>
       
-      {/* Sloth Character */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[60%] animate-float">
-        <SlothSVG />
-      </div>
-      
       {/* Content */}
-      <div className="text-center mb-16 z-10 mt-36">
+      <div className="text-center z-10 mt-10 mb-8">
         <h1 className="text-5xl font-bold font-montserrat text-purple-400 mb-6">
           Slouch Sloth!
         </h1>
@@ -40,6 +34,16 @@ const HomePage = () => {
             Start
           </Button>
         </Link>
+      </div>
+      
+      {/* Sloth PNG Image - positioned to bleed off the bottom of the page */}
+      <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 z-0">
+        <img 
+          src="/lovable-uploads/d95be1b2-f1e0-48ef-ad40-a5c67de40078.png" 
+          alt="Sloth Character" 
+          className="w-64 md:w-80"
+          style={{ marginBottom: '-20%' }} // This makes the bottom part bleed off the page
+        />
       </div>
     </div>
   );
