@@ -1,15 +1,14 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
-import { cn } from '@/lib/utils';
 
 // Map each stage to its corresponding sloth image
 const slothImages = {
-  1: '/lovable-uploads/Stage 1.png', // Most hunched (stage 1)
-  2: '/lovable-uploads/Stage 2.png', // Stage 2 (still pretty hunched)
-  3: '/lovable-uploads/Stage 3.png', // Stage 3 (slightly hunched)
-  4: '/lovable-uploads/Stage 4.png', // Stage 4 (almost straight)
-  5: '/lovable-uploads/Stage 5.png'  // Perfect posture (stage 5)
+  1: 'Stage 1.png', // Most hunched (stage 1)
+  2: 'Stage 2.png', // Stage 2 (still pretty hunched)
+  3: 'Stage 3.png', // Stage 3 (slightly hunched)
+  4: 'Stage 4.png', // Stage 4 (almost straight)
+  5: 'Stage 5.png'  // Perfect posture (stage 5)
 };
 
 const SlothIllustration = () => {
@@ -22,7 +21,13 @@ const SlothIllustration = () => {
     console.log('Stage changed to:', stage);
   }, [stage]);
   
-  const currentImagePath = slothImages[stage];
+  // Construct the image path correctly to handle both development and production environments
+  const getImagePath = (filename) => {
+    // First try the direct path (for production builds)
+    return `/lovable-uploads/${filename}`;
+  };
+
+  const currentImagePath = getImagePath(slothImages[stage]);
   
   // Debug the current stage and image path
   console.log('Current stage:', stage, 'Image path:', currentImagePath);
@@ -31,7 +36,7 @@ const SlothIllustration = () => {
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Display the sloth image or error message */}
       <div className="relative">
-        {currentImagePath ? (
+        {!imageError ? (
           <img 
             src={currentImagePath} 
             alt={`Sloth at posture stage ${stage}`}
@@ -39,6 +44,13 @@ const SlothIllustration = () => {
             onError={(e) => {
               console.error('Image failed to load:', (e.target as HTMLImageElement).src);
               setImageError(true);
+              
+              // Try fallback path if main path fails
+              if (currentImagePath.startsWith('/lovable-uploads/')) {
+                const fallbackPath = currentImagePath.replace('/lovable-uploads/', '/');
+                console.log('Attempting fallback path:', fallbackPath);
+                (e.target as HTMLImageElement).src = fallbackPath;
+              }
             }}
           />
         ) : (
