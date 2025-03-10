@@ -27,16 +27,19 @@ const HomePage = () => {
           Help Sloth fix his posture by fixing yours.
         </p>
         
-        <div className="flex flex-col gap-4 items-center animate-fade-in animation-delay-200">
-          <Link to="/app">
-            <Button className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full">
+        <div className="flex flex-col gap-4 items-center animate-fade-in animation-delay-200 w-full">
+          <Button 
+            asChild
+            className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
+          >
+            <Link to="/app">
               Start
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           
           <Button 
             onClick={handleShowWelcomeGuide}
-            className="bg-purple-300 hover:bg-purple-400 text-white px-10 py-6 text-lg rounded-full font-semibold"
+            className="bg-purple-300 hover:bg-purple-400 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
           >
             Show Welcome Guide
           </Button>
