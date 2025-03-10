@@ -31,6 +31,9 @@ const SlothIllustration = () => {
     }
   }, [stage, prevStage]);
   
+  // Debug the current stage and image path
+  console.log('Current stage:', stage, 'Image path:', slothImages[stage]);
+  
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       {/* Current sloth illustration */}
@@ -42,11 +45,17 @@ const SlothIllustration = () => {
           !isEvolutionAnimating && "animate-float"
         )}
       >
-        <img 
-          src={slothImages[stage]} 
-          alt={`Sloth at posture stage ${stage}`}
-          className="w-full h-auto max-w-md relative z-10"
-        />
+        {slothImages[stage] && (
+          <img 
+            src={slothImages[stage]} 
+            alt={`Sloth at posture stage ${stage}`}
+            className="w-full h-auto max-w-md relative z-10"
+            onError={(e) => {
+              console.error('Image failed to load:', e);
+              e.currentTarget.src = '/placeholder.svg'; // Fallback image
+            }}
+          />
+        )}
         
         {/* Glow effect behind sloth */}
         <div className={cn(
@@ -58,12 +67,18 @@ const SlothIllustration = () => {
       {/* Previous sloth for transition animation */}
       {isEvolutionAnimating && (
         <div className="absolute inset-0 flex items-center justify-center animate-scale-up">
-          <img 
-            src={slothImages[stage + 1 > 5 ? 5 : stage + 1]} 
-            alt={`Sloth evolving to stage ${stage + 1}`}
-            className="w-full h-auto max-w-md opacity-0 animate-fade-in" 
-            style={{ animationDelay: '1s' }}
-          />
+          {slothImages[stage + 1 > 5 ? 5 : stage + 1] && (
+            <img 
+              src={slothImages[stage + 1 > 5 ? 5 : stage + 1]} 
+              alt={`Sloth evolving to stage ${stage + 1}`}
+              className="w-full h-auto max-w-md opacity-0 animate-fade-in" 
+              style={{ animationDelay: '1s' }}
+              onError={(e) => {
+                console.error('Evolution image failed to load:', e);
+                e.currentTarget.src = '/placeholder.svg'; // Fallback image
+              }}
+            />
+          )}
         </div>
       )}
       
