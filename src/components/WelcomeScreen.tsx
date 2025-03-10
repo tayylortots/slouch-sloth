@@ -5,7 +5,11 @@ import { useSloth } from '@/context/SlothContext';
 import { ArrowRight, Bell, Check, Volume2, VolumeX } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 
-const WelcomeScreen = () => {
+interface WelcomeScreenProps {
+  onClose?: () => void;
+}
+
+const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
   const [hasSeenWelcome, setHasSeenWelcome] = useState(() => {
     return localStorage.getItem('hasSeenWelcome') === 'true';
   });
@@ -27,6 +31,11 @@ const WelcomeScreen = () => {
   const dismissWelcome = () => {
     localStorage.setItem('hasSeenWelcome', 'true');
     setHasSeenWelcome(true);
+    
+    // Call onClose if provided
+    if (onClose) {
+      onClose();
+    }
     
     // Trigger first notification after a short delay
     setTimeout(() => {
@@ -53,7 +62,7 @@ const WelcomeScreen = () => {
     };
   }, []);
   
-  if (hasSeenWelcome) return null;
+  if (hasSeenWelcome && !onClose) return null;
   
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-sloth-light">

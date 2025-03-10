@@ -1,16 +1,15 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Clouds from '@/components/Clouds';
+import WelcomeScreen from '@/components/WelcomeScreen';
 
 const HomePage = () => {
+  const [showWelcomeGuide, setShowWelcomeGuide] = useState(false);
+
   const handleShowWelcomeGuide = () => {
-    // @ts-ignore
-    if (window.resetWelcomeScreen) {
-      // @ts-ignore
-      window.resetWelcomeScreen();
-    }
+    setShowWelcomeGuide(true);
   };
 
   return (
@@ -54,6 +53,13 @@ const HomePage = () => {
           className="w-64 md:w-80"
         />
       </div>
+
+      {/* Welcome Screen */}
+      {showWelcomeGuide && (
+        <WelcomeScreen 
+          onClose={() => setShowWelcomeGuide(false)}
+        />
+      )}
     </div>
   );
 };
