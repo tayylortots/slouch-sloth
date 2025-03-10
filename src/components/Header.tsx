@@ -1,8 +1,10 @@
 
 import React from 'react';
-import { Home } from 'lucide-react';
+import { Home, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import SettingsDropdown from '@/components/SettingsDropdown';
 
 interface HeaderProps {
   className?: string;
@@ -19,7 +21,9 @@ const Header = ({ className }: HeaderProps) => {
       <div className="text-center flex-1">
         {/* Removed "Slouch Sloth" text here */}
       </div>
-      <div className="w-9"></div> {/* Spacer for balance */}
+      <div className="flex items-center">
+        <SettingsDropdown />
+      </div>
     </header>
   );
 };

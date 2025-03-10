@@ -1,10 +1,8 @@
-
 import React, { useEffect } from 'react';
 import { SlothProvider } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
 import PostureNotification from '@/components/PostureNotification';
 import ProgressTracker from '@/components/ProgressTracker';
-import Settings from '@/components/Settings';
 import WelcomeScreen from '@/components/WelcomeScreen';
 import Header from '@/components/Header';
 import StartOver from '@/components/StartOver';
@@ -60,11 +58,6 @@ const Index = () => {
           {/* Progress tracker */}
           <div className="mb-6">
             <ProgressTracker />
-          </div>
-          
-          {/* Settings */}
-          <div className="mb-4">
-            <Settings />
           </div>
           
           {/* Start over button */}
