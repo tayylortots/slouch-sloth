@@ -20,10 +20,12 @@ const SlothIllustration = () => {
   const { stage, celebrating, isEvolutionAnimating } = useSloth();
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
+  const [errorDetails, setErrorDetails] = useState<string>('');
   
   useEffect(() => {
     // Reset error state when stage changes
     setImageError(false);
+    setErrorDetails('');
     
     // Get the filename for the current stage
     const filename = slothImages[stage];
@@ -39,8 +41,11 @@ const SlothIllustration = () => {
   }, [stage]);
   
   // Handle image loading errors
-  const handleImageError = () => {
-    console.error(`Failed to load sloth image from: ${imageSrc}`);
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+    const target = e.target as HTMLImageElement;
+    const errorMsg = `Failed to load sloth image from: ${imageSrc}. Image src: ${target.src}, Complete path: ${window.location.origin}${imageSrc}`;
+    console.error(errorMsg);
+    setErrorDetails(errorMsg);
     setImageError(true);
   };
   
@@ -59,6 +64,7 @@ const SlothIllustration = () => {
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
+              <p className="mt-2 text-red-400">{errorDetails}</p>
               <p className="mt-4">Make sure the images exist in the public/lovable-uploads/ directory</p>
               <p className="mt-2">Try refreshing the page or check the console for more details</p>
             </div>
