@@ -6,11 +6,11 @@ import { cn } from '@/lib/utils';
 // Map each stage to its corresponding sloth image
 // Images should be in the public/lovable-uploads directory
 const slothImages = {
-  1: 'lovable-uploads/946d15ac-7d87-4938-a174-2da331010823.png', // Most hunched (stage 1)
-  2: 'lovable-uploads/8f907c7b-ef98-4827-82c9-124468715075.png', // Stage 2 (still pretty hunched)
-  3: 'lovable-uploads/0eaeb9ce-4487-43e1-a4c0-84461dcbad8f.png', // Stage 3 (slightly hunched)
-  4: 'lovable-uploads/53f3b408-15b0-4983-8938-0d27bfdd6da0.png', // Stage 4 (almost straight)
-  5: 'lovable-uploads/79b78c21-7c76-4519-aeb0-9542d591756f.png'  // Perfect posture (stage 5)
+  1: 'Stage 1.png', // Most hunched (stage 1)
+  2: 'Stage 2.png', // Stage 2 (still pretty hunched)
+  3: 'Stage 3.png', // Stage 3 (slightly hunched)
+  4: 'Stage 4.png', // Stage 4 (almost straight)
+  5: 'Stage 5.png'  // Perfect posture (stage 5)
 };
 
 const SlothIllustration = () => {
