@@ -36,9 +36,8 @@ const HomePage = () => {
           </Link>
           
           <Button 
-            variant="outline" 
             onClick={handleShowWelcomeGuide}
-            className="border-purple-300 text-purple-500 hover:bg-purple-100 flex items-center gap-2"
+            className="bg-purple-200 hover:bg-purple-300 text-purple-500 px-10 py-6 text-lg rounded-full font-semibold flex items-center gap-2"
           >
             <HelpCircle className="h-4 w-4" />
             Show Welcome Guide
