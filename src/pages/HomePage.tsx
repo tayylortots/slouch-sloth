@@ -20,14 +20,14 @@ const HomePage = () => {
       
       {/* Content */}
       <div className="text-center z-10 mb-4">
-        <h1 className="text-5xl font-bold font-montserrat text-purple-400 mb-6 fade-in" style={{ animationDelay: '100ms' }}>
+        <h1 className="text-5xl font-bold font-montserrat text-purple-400 mb-6">
           Slouch Sloth!
         </h1>
-        <p className="text-xl text-slate-700 mb-10 font-montserrat fade-in" style={{ animationDelay: '200ms' }}>
+        <p className="text-xl text-slate-700 mb-10 font-montserrat">
           Help Sloth fix his posture by fixing yours.
         </p>
         
-        <div className="flex flex-col gap-4 items-center fade-in" style={{ animationDelay: '300ms' }}>
+        <div className="flex flex-col gap-4 items-center">
           <Button 
             asChild
             className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
@@ -47,7 +47,7 @@ const HomePage = () => {
       </div>
       
       {/* Sloth PNG Image - positioned to bleed off the bottom of the page with no gap */}
-      <div className="mt-8 absolute bottom-0 z-0 fade-in" style={{ animationDelay: '400ms' }}>
+      <div className="mt-8 absolute bottom-0 z-0">
         <img 
           src="/lovable-uploads/cd65d672-db80-4bd1-8a08-a3d5edfeb512.png" 
           alt="Sloth Character" 
