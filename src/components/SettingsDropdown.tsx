@@ -32,27 +32,46 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   const [open, setOpen] = React.useState(false);
   const [settingsChanged, setSettingsChanged] = React.useState(false);
   
+  // Create draft settings state that's only committed when confirmed
+  const [draftInterval, setDraftInterval] = React.useState(notificationInterval);
+  const [draftSoundEnabled, setDraftSoundEnabled] = React.useState(soundEnabled);
+  const [draftRandomizationEnabled, setDraftRandomizationEnabled] = React.useState(randomizationEnabled);
+  
+  // Reset draft settings whenever dialog opens
+  React.useEffect(() => {
+    if (open) {
+      setDraftInterval(notificationInterval);
+      setDraftSoundEnabled(soundEnabled);
+      setDraftRandomizationEnabled(randomizationEnabled);
+      setSettingsChanged(false);
+    }
+  }, [open, notificationInterval, soundEnabled, randomizationEnabled]);
+  
   const handleIntervalChange = (value: number[]) => {
-    setNotificationInterval(value[0]);
+    setDraftInterval(value[0]);
     setSettingsChanged(true);
   };
   
   const handleSoundToggle = (checked: boolean) => {
-    setSoundNotifications(checked);
+    setDraftSoundEnabled(checked);
     setSettingsChanged(true);
   };
   
   const handleRandomizeToggle = (checked: boolean) => {
-    setRandomizationEnabled(checked);
+    setDraftRandomizationEnabled(checked);
     setSettingsChanged(true);
   };
   
   const handleTestNotification = () => {
-    // Will show a toast at the top instead of opening the popup
+    // Will show a toast at the bottom-left instead of opening the popup
     triggerNotification(true);
   };
 
   const handleConfirm = () => {
+    // Only save settings when explicitly confirmed
+    setNotificationInterval(draftInterval);
+    setSoundNotifications(draftSoundEnabled);
+    setRandomizationEnabled(draftRandomizationEnabled);
     setSettingsChanged(false);
     setOpen(false);
   };
@@ -88,18 +107,18 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                   <h3 className="text-sm font-medium">Reminder Interval</h3>
                 </div>
                 <span className="text-sm font-medium bg-sloth-accent px-2 py-1 rounded-full text-sloth-primary">
-                  {notificationInterval} min
+                  {draftInterval} min
                 </span>
               </div>
               
               <Slider 
-                value={[notificationInterval]} 
+                value={[draftInterval]} 
                 min={5} 
                 max={60} 
                 step={5}
                 onValueChange={handleIntervalChange}
                 className="mt-2"
-                disabled={randomizationEnabled}
+                disabled={draftRandomizationEnabled}
               />
               
               <div className="flex justify-between mt-1 text-xs text-sloth-muted">
@@ -115,11 +134,11 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                   <h3 className="text-sm font-medium">Randomize Reminders</h3>
                 </div>
                 <Switch 
-                  checked={randomizationEnabled}
+                  checked={draftRandomizationEnabled}
                   onCheckedChange={handleRandomizeToggle}
                 />
               </div>
-              {randomizationEnabled && (
+              {draftRandomizationEnabled && (
                 <p className="text-xs text-sloth-muted mt-1 ml-6">
                   Random intervals between 25 minutes and 2 hours
                 </p>
@@ -129,7 +148,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
             <div className="mb-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center">
-                  {soundEnabled ? (
+                  {draftSoundEnabled ? (
                     <Volume2 className="h-4 w-4 text-sloth-primary mr-2" />
                   ) : (
                     <VolumeX className="h-4 w-4 text-sloth-muted mr-2" />
@@ -137,7 +156,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                   <h3 className="text-sm font-medium">Sound Notifications</h3>
                 </div>
                 <Switch 
-                  checked={soundEnabled}
+                  checked={draftSoundEnabled}
                   onCheckedChange={handleSoundToggle}
                 />
               </div>
