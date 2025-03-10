@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
@@ -6,6 +5,7 @@ import { Settings, Bell, Volume2, VolumeX, Shuffle, Check } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -32,12 +32,10 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   const [open, setOpen] = React.useState(false);
   const [settingsChanged, setSettingsChanged] = React.useState(false);
   
-  // Create draft settings state that's only committed when confirmed
   const [draftInterval, setDraftInterval] = React.useState(notificationInterval);
   const [draftSoundEnabled, setDraftSoundEnabled] = React.useState(soundEnabled);
   const [draftRandomizationEnabled, setDraftRandomizationEnabled] = React.useState(randomizationEnabled);
   
-  // Reset draft settings whenever dialog opens
   React.useEffect(() => {
     if (open) {
       setDraftInterval(notificationInterval);
@@ -63,17 +61,20 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   };
   
   const handleTestNotification = () => {
-    // Will show a toast at the bottom-left instead of opening the popup
     triggerNotification(true);
   };
 
   const handleConfirm = () => {
-    // Only save settings when explicitly confirmed
     setNotificationInterval(draftInterval);
     setSoundNotifications(draftSoundEnabled);
     setRandomizationEnabled(draftRandomizationEnabled);
     setSettingsChanged(false);
     setOpen(false);
+    
+    toast.success("Settings saved successfully", {
+      position: "bottom-left",
+      duration: 3000,
+    });
   };
   
   return (
