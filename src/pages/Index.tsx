@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { SlothProvider, useSloth } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
@@ -9,6 +8,7 @@ import Header from '@/components/Header';
 import Clouds from '@/components/Clouds';
 import CongratulationsModal from '@/components/CongratulationsModal';
 import Confetti from '@/components/Confetti';
+import ReminderCountdown from '@/components/ReminderCountdown';
 
 // Function to preload images to avoid flicker on stage change
 const preloadImages = () => {
@@ -42,7 +42,8 @@ const IndexContent = () => {
       </div>
     
       <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
-        <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px]">
+        <div className="flex-1 flex flex-col items-center justify-center mb-8 min-h-[300px]">
+          <ReminderCountdown />
           <SlothIllustration />
         </div>
         

@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -26,6 +25,7 @@ interface SlothContextType {
   showFinalCongratulations: boolean;
   dismissFinalCongratulations: () => void;
   isTestNotification: boolean;
+  nextReminderTime: number | null;
 }
 
 const stageThresholds = {
@@ -81,6 +81,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return currentStage === '5' && !hasReachedFinalStage;
   });
   
+  const [nextReminderTime, setNextReminderTime] = useState<number | null>(null);
+  
   const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
   
   useEffect(() => {
@@ -101,7 +103,10 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       clearTimeout(currentTimer);
     }
     
-    if (notificationInterval <= 0) return;
+    if (notificationInterval <= 0) {
+      setNextReminderTime(null);
+      return;
+    }
     
     let timeoutDuration;
     
@@ -112,8 +117,12 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       timeoutDuration = notificationInterval * 60 * 1000; // Convert fixed minutes to milliseconds
     }
     
+    const nextTime = new Date().getTime() + timeoutDuration;
+    setNextReminderTime(nextTime);
+    
     const timerId = setTimeout(() => {
       triggerNotification(false);
+      setNextReminderTime(null);
     }, timeoutDuration);
     
     setCurrentTimer(timerId);
@@ -157,7 +166,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
   
   const triggerNotification = (isTest: boolean = true) => {
-    // If it's a test notification, show as toast instead of popup
     if (isTest) {
       playNotificationSound();
       toast.success("Posture Check! Test notification works correctly.", {
@@ -168,10 +176,22 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return;
     }
     
-    // Regular notification behavior for actual reminders
     setIsTestNotification(false);
     setShowNotification(true);
     playNotificationSound();
+    
+    if (notificationInterval > 0) {
+      let timeoutDuration;
+      
+      if (randomizationEnabled) {
+        timeoutDuration = getRandomInterval() * 60 * 1000;
+      } else {
+        timeoutDuration = notificationInterval * 60 * 1000;
+      }
+      
+      const nextTime = new Date().getTime() + timeoutDuration;
+      setNextReminderTime(nextTime);
+    }
   };
   
   const dismissNotification = () => {
@@ -180,7 +200,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
   
   const fixPosture = () => {
-    if (isEvolutionAnimating) return; // Prevent clicks during evolution animation
+    if (isEvolutionAnimating) return;
     
     dismissNotification();
     
@@ -222,7 +242,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   const testFixPosture = () => {
     dismissNotification();
-    // This is now handled directly in triggerNotification for test notifications
   };
   
   const resetProgress = () => {
@@ -265,6 +284,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         showFinalCongratulations,
         dismissFinalCongratulations,
         isTestNotification,
+        nextReminderTime,
       }}
     >
       {children}
