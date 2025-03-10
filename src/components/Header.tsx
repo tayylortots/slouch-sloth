@@ -18,7 +18,6 @@ const Header = ({ className }: HeaderProps) => {
       </div>
       <div className="text-center flex-1">
         <h1 className="text-2xl font-medium font-montserrat">Slouch Sloth</h1>
-        <p className="text-slate-600 text-sm mt-1 font-montserrat">Your friendly posture reminder</p>
       </div>
       <div className="w-9"></div> {/* Spacer for balance */}
     </header>
