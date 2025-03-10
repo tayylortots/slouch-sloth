@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -91,7 +93,7 @@
   }
 
   body {
-    @apply bg-sloth-light text-sloth-text antialiased;
+    @apply bg-purple-100 text-slate-900 antialiased font-montserrat;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   
@@ -103,6 +105,23 @@
   /* Glass morphism styles */
   .glass {
     @apply bg-white/75 backdrop-blur-md shadow-sm;
+  }
+  
+  /* Game UI elements */
+  .game-card {
+    @apply bg-purple-100 rounded-xl p-4 border border-purple-200;
+  }
+  
+  .game-button-primary {
+    @apply bg-purple-400 text-white px-4 py-2 rounded-full font-semibold;
+  }
+  
+  .game-button-secondary {
+    @apply bg-green-200 text-white px-4 py-2 rounded-full font-semibold;
+  }
+  
+  .game-button-tertiary {
+    @apply bg-red-200 text-white px-4 py-2 rounded-full font-semibold;
   }
   
   /* Transition utilities */
@@ -121,9 +140,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-sloth-primary/30 rounded-full;
+  @apply bg-purple-400/30 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-sloth-primary/50;
+  @apply bg-purple-400/50;
 }

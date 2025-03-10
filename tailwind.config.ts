@@ -19,6 +19,9 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				montserrat: ['Montserrat', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -70,6 +73,21 @@ export default {
 					accent: '#F0EEFF',
 					text: '#1A1A1A',
 					muted: '#6B7280',
+				},
+				// New design system colors
+				purple: {
+					100: '#f0eeff', // Soft purple
+					200: '#d8b4fe', // Light purple
+					300: '#a78bfa', // Medium purple
+					400: '#8b5cf6', // Vibrant purple
+				},
+				red: {
+					100: '#fee2e2', // Soft red
+					200: '#ef4444', // Bright red
+				},
+				green: {
+					100: '#dcfce7', // Soft green
+					200: '#22c55e', // Bright green
 				},
 			},
 			borderRadius: {
