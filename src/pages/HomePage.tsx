@@ -22,15 +22,6 @@ const HomePage = () => {
           </Button>
         </Link>
       </div>
-      
-      {/* Sloth image */}
-      <div className="absolute bottom-0 left-10 md:left-20 z-0">
-        <img 
-          src="/lovable-uploads/915b6e69-25b1-4561-914e-4e3fbb2ac50f.png" 
-          alt="Slouch Sloth Character" 
-          className="w-48 md:w-64 h-auto"
-        />
-      </div>
     </div>
   );
 };
