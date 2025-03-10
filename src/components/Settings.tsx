@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
-import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp, Volume2, VolumeX, Shuffle } from 'lucide-react';
+import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp, Volume2, VolumeX, Shuffle, HelpCircle } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -32,6 +32,14 @@ const Settings = () => {
     setRandomizationEnabled(checked);
   };
   
+  const handleShowWelcomeGuide = () => {
+    // @ts-ignore
+    if (window.resetWelcomeScreen) {
+      // @ts-ignore
+      window.resetWelcomeScreen();
+    }
+  };
+  
   return (
     <div className="w-full max-w-md mx-auto">
       <div className="glass rounded-xl overflow-hidden transition-all">
@@ -55,7 +63,7 @@ const Settings = () => {
         <div 
           className={cn(
             "overflow-hidden transition-all",
-            isOpen ? "max-h-96 p-4 pt-0" : "max-h-0"
+            isOpen ? "max-h-[600px] p-4 pt-0" : "max-h-0"
           )}
         >
           <div className="pt-4 border-t border-sloth-accent/30 mt-1">
@@ -121,13 +129,24 @@ const Settings = () => {
               </div>
             </div>
             
-            <Button 
-              variant="outline" 
-              onClick={triggerNotification}
-              className="w-full border-sloth-accent/60 text-sloth-primary hover:bg-sloth-accent/20 hover:text-sloth-primary"
-            >
-              Test Notification
-            </Button>
+            <div className="space-y-3">
+              <Button 
+                variant="outline" 
+                onClick={triggerNotification}
+                className="w-full border-sloth-accent/60 text-sloth-primary hover:bg-sloth-accent/20 hover:text-sloth-primary"
+              >
+                Test Notification
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                onClick={handleShowWelcomeGuide}
+                className="w-full border-sloth-accent/60 text-sloth-primary hover:bg-sloth-accent/20 hover:text-sloth-primary flex items-center justify-center"
+              >
+                <HelpCircle className="h-4 w-4 mr-2" />
+                Show Welcome Guide
+              </Button>
+            </div>
           </div>
         </div>
       </div>

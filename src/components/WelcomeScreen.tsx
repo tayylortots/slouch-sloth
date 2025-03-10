@@ -34,6 +34,25 @@ const WelcomeScreen = () => {
     }, 3000);
   };
   
+  // This function is used to manually show the welcome screen
+  // even if the user has seen it before
+  const resetAndShowWelcome = () => {
+    setHasSeenWelcome(false);
+    setCurrentStep(1);
+    setSoundEnabled(true);
+  };
+  
+  // Expose the reset function to the window object
+  React.useEffect(() => {
+    // @ts-ignore
+    window.resetWelcomeScreen = resetAndShowWelcome;
+    
+    return () => {
+      // @ts-ignore
+      delete window.resetWelcomeScreen;
+    };
+  }, []);
+  
   if (hasSeenWelcome) return null;
   
   return (
