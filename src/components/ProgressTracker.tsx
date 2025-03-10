@@ -36,7 +36,7 @@ const ProgressTracker = () => {
           <div className="flex items-center gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
-                <InfoIcon className="h-4 w-4 text-sloth-muted cursor-help" />
+                <InfoIcon className="h-4 w-4 text-[#1A1F2C] cursor-help" />
               </TooltipTrigger>
               <TooltipContent>
                 <p className="text-xs">Progress is automatically saved</p>
