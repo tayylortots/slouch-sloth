@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -19,6 +20,8 @@ interface SlothContextType {
   soundEnabled: boolean;
   setSoundNotifications: (enabled: boolean) => void;
   resetProgress: () => void;
+  randomizationEnabled: boolean;
+  setRandomizationEnabled: (enabled: boolean) => void;
 }
 
 const stageThresholds = {
@@ -58,9 +61,15 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return savedSoundSetting ? savedSoundSetting === 'true' : true; // Default to true
   });
   
+  const [randomizationEnabled, setRandomizationEnabled] = useState(() => {
+    const savedRandomization = localStorage.getItem('randomizationEnabled');
+    return savedRandomization ? savedRandomization === 'true' : false; // Default to false
+  });
+  
   const [showNotification, setShowNotification] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [isEvolutionAnimating, setIsEvolutionAnimating] = useState(false);
+  const [currentTimer, setCurrentTimer] = useState<NodeJS.Timeout | null>(null);
   
   // Calculate clicks needed for next stage
   const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
@@ -72,18 +81,41 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('slothTotalClicks', String(totalClicks));
     localStorage.setItem('notificationInterval', String(notificationInterval));
     localStorage.setItem('soundEnabled', String(soundEnabled));
-  }, [stage, clicks, totalClicks, notificationInterval, soundEnabled]);
+    localStorage.setItem('randomizationEnabled', String(randomizationEnabled));
+  }, [stage, clicks, totalClicks, notificationInterval, soundEnabled, randomizationEnabled]);
+  
+  // Get a random interval between 25 minutes and 2 hours (in minutes)
+  const getRandomInterval = () => {
+    return Math.floor(Math.random() * (120 - 25 + 1)) + 25; // Random between 25 and 120 minutes
+  };
   
   // Setup notification timer
   useEffect(() => {
+    if (currentTimer) {
+      clearTimeout(currentTimer);
+    }
+    
     if (notificationInterval <= 0) return;
     
-    const intervalId = setInterval(() => {
-      triggerNotification();
-    }, notificationInterval * 60 * 1000); // Convert minutes to milliseconds
+    let timeoutDuration;
     
-    return () => clearInterval(intervalId);
-  }, [notificationInterval]);
+    if (randomizationEnabled) {
+      timeoutDuration = getRandomInterval() * 60 * 1000; // Convert random minutes to milliseconds
+      console.log(`Set random reminder for ${timeoutDuration / 60 / 1000} minutes`);
+    } else {
+      timeoutDuration = notificationInterval * 60 * 1000; // Convert fixed minutes to milliseconds
+    }
+    
+    const timerId = setTimeout(() => {
+      triggerNotification();
+    }, timeoutDuration);
+    
+    setCurrentTimer(timerId);
+    
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [notificationInterval, randomizationEnabled, showNotification]);
   
   // Sound notifications setter
   const setSoundNotifications = (enabled: boolean) => {
@@ -177,6 +209,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         soundEnabled,
         setSoundNotifications,
         resetProgress,
+        randomizationEnabled,
+        setRandomizationEnabled,
       }}
     >
       {children}

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
-import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp, Volume2, VolumeX } from 'lucide-react';
+import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp, Volume2, VolumeX, Shuffle } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -13,7 +13,9 @@ const Settings = () => {
     setNotificationInterval, 
     triggerNotification,
     soundEnabled,
-    setSoundNotifications
+    setSoundNotifications,
+    randomizationEnabled,
+    setRandomizationEnabled
   } = useSloth();
   
   const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +26,10 @@ const Settings = () => {
   
   const handleSoundToggle = (checked: boolean) => {
     setSoundNotifications(checked);
+  };
+  
+  const handleRandomizeToggle = (checked: boolean) => {
+    setRandomizationEnabled(checked);
   };
   
   return (
@@ -71,12 +77,31 @@ const Settings = () => {
                 step={5}
                 onValueChange={handleIntervalChange}
                 className="mt-2"
+                disabled={randomizationEnabled}
               />
               
               <div className="flex justify-between mt-1 text-xs text-sloth-muted">
                 <span>5 min</span>
                 <span>60 min</span>
               </div>
+            </div>
+            
+            <div className="mb-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <Shuffle className="h-4 w-4 text-sloth-primary mr-2" />
+                  <h3 className="text-sm font-medium">Randomize Reminders</h3>
+                </div>
+                <Switch 
+                  checked={randomizationEnabled}
+                  onCheckedChange={handleRandomizeToggle}
+                />
+              </div>
+              {randomizationEnabled && (
+                <p className="text-xs text-sloth-muted mt-1 ml-6">
+                  Random intervals between 25 minutes and 2 hours
+                </p>
+              )}
             </div>
             
             <div className="mb-6">
