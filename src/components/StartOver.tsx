@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { RefreshCcw } from 'lucide-react';
 import { useSloth } from '@/context/SlothContext';
+import { cn } from '@/lib/utils';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,7 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from '@/components/ui/button';
 
-const StartOver = () => {
+const StartOver = ({ className }: { className?: string }) => {
   const { resetProgress } = useSloth();
   const [open, setOpen] = useState(false);
   
@@ -28,11 +29,10 @@ const StartOver = () => {
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button 
-          variant="outline-purple" 
-          className="w-full"
+          variant="ghost" 
+          className={cn("rounded-md bg-sloth-accent p-2 transition-colors hover:bg-purple-300 hover:text-white group", className)}
         >
-          <RefreshCcw className="h-4 w-4 mr-2" />
-          Start Over
+          <RefreshCcw className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent className="glass">

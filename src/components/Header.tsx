@@ -1,10 +1,10 @@
 
 import React from 'react';
-import { Home, Settings } from 'lucide-react';
+import { Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import SettingsDropdown from '@/components/SettingsDropdown';
+import StartOver from '@/components/StartOver';
 
 interface HeaderProps {
   className?: string;
@@ -17,6 +17,7 @@ const Header = ({ className }: HeaderProps) => {
         <Link to="/" className="rounded-md bg-sloth-accent p-2 mr-3 transition-colors hover:bg-purple-300 hover:text-white group">
           <Home className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Link>
+        <StartOver className="mr-3" />
         <SettingsDropdown />
       </div>
     </header>
