@@ -2,7 +2,7 @@
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
-import { Settings, Bell, Volume2, VolumeX, Shuffle } from 'lucide-react';
+import { Settings, Bell, Volume2, VolumeX, Shuffle, Check } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -11,6 +11,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
   DialogClose
 } from '@/components/ui/dialog';
 
@@ -30,21 +31,30 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   } = useSloth();
   
   const [open, setOpen] = React.useState(false);
+  const [settingsChanged, setSettingsChanged] = React.useState(false);
   
   const handleIntervalChange = (value: number[]) => {
     setNotificationInterval(value[0]);
+    setSettingsChanged(true);
   };
   
   const handleSoundToggle = (checked: boolean) => {
     setSoundNotifications(checked);
+    setSettingsChanged(true);
   };
   
   const handleRandomizeToggle = (checked: boolean) => {
     setRandomizationEnabled(checked);
+    setSettingsChanged(true);
   };
   
   const handleTestNotification = () => {
     triggerNotification(true); // Explicitly mark as test notification
+  };
+
+  const handleConfirm = () => {
+    setSettingsChanged(false);
+    setOpen(false);
   };
   
   return (
@@ -65,6 +75,9 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
               <Settings className="h-4 w-4 text-sloth-primary mr-2" />
               <span>Settings</span>
             </DialogTitle>
+            <DialogDescription className="sr-only">
+              Adjust your notification settings
+            </DialogDescription>
             <DialogClose className="h-6 w-6 rounded-full opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none" />
           </DialogHeader>
           
@@ -131,13 +144,28 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
               </div>
             </div>
             
-            <Button 
-              variant="outline-purple" 
-              onClick={handleTestNotification}
-              className="w-full"
-            >
-              Test Notification
-            </Button>
+            <div className="flex flex-col gap-3">
+              <Button 
+                variant="outline-purple" 
+                onClick={handleTestNotification}
+                className="w-full"
+              >
+                Test Notification
+              </Button>
+              
+              <Button 
+                variant="white" 
+                onClick={handleConfirm}
+                className={cn(
+                  "w-full flex items-center justify-center",
+                  !settingsChanged && "opacity-50 pointer-events-none"
+                )}
+                disabled={!settingsChanged}
+              >
+                <Check className="mr-1" />
+                Confirm Settings
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
