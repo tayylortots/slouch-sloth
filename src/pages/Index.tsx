@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { SlothProvider, useSloth } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
@@ -40,10 +41,11 @@ const IndexContent = () => {
       <div>
         <Header />
       </div>
+      
+      <ReminderCountdown />
     
       <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
         <div className="flex-1 flex flex-col items-center justify-center mb-8 min-h-[300px]">
-          <ReminderCountdown />
           <SlothIllustration />
         </div>
         

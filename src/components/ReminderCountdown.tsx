@@ -53,7 +53,7 @@ const ReminderCountdown = () => {
   };
   
   return (
-    <div className="flex items-center justify-center text-sloth-muted mb-2 text-sm">
+    <div className="flex items-center justify-center text-sloth-muted mt-2 mb-4 text-sm max-w-3xl mx-auto w-full">
       <ClockIcon className="h-4 w-4 mr-1.5 inline-block" />
       <span>{formatTimeRemaining()}</span>
     </div>
