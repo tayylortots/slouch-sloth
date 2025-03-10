@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -134,7 +133,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const audio = new Audio('/notification.mp3');
       audio.volume = 0.7; // Set volume to 70%
       
-      // Using a promise to better handle playback errors
+      console.log('Attempting to play notification sound');
+      
       const playPromise = audio.play();
       
       if (playPromise !== undefined) {
@@ -144,7 +144,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           })
           .catch(error => {
             console.error('Failed to play notification sound:', error);
-            // Show a toast if sound fails to play but is enabled
             toast.error("Couldn't play notification sound. Click to test notifications again.", {
               position: "bottom-right",
               duration: 3000,
@@ -208,7 +207,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
   
-  // New function to handle test notifications without affecting progress
   const testFixPosture = () => {
     dismissNotification();
     toast.success("Notification test successful!", {
