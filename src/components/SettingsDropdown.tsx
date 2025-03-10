@@ -7,7 +7,11 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
-const SettingsDropdown = () => {
+interface SettingsDropdownProps {
+  className?: string;
+}
+
+const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
   const { 
     notificationInterval, 
     setNotificationInterval, 
@@ -37,7 +41,7 @@ const SettingsDropdown = () => {
   };
   
   return (
-    <div className="relative">
+    <div className={cn("relative", className)}>
       <Button 
         variant="ghost" 
         size="icon"

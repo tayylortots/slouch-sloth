@@ -17,8 +17,8 @@ const Header = ({ className }: HeaderProps) => {
         <Link to="/" className="rounded-md bg-sloth-accent p-2 mr-3 transition-colors hover:bg-purple-300 hover:text-white group">
           <Home className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Link>
-        <StartOver className="mr-3" />
-        <SettingsDropdown />
+        <SettingsDropdown className="mr-3" />
+        <StartOver />
       </div>
     </header>
   );
