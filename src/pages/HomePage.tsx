@@ -29,7 +29,7 @@ const HomePage = () => {
         
         <div className="flex flex-col gap-4 items-center animate-fade-in animation-delay-200">
           <Link to="/app">
-            <Button className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold">
+            <Button className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full">
               Start
             </Button>
           </Link>
