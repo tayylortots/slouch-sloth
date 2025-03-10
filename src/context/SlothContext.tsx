@@ -1,0 +1,164 @@
+
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { toast } from "sonner";
+
+export type SlothStage = 1 | 2 | 3 | 4 | 5;
+
+interface SlothContextType {
+  stage: SlothStage;
+  clicks: number;
+  clicksToNextStage: number;
+  totalClicks: number;
+  fixPosture: () => void;
+  showNotification: boolean;
+  dismissNotification: () => void;
+  triggerNotification: () => void;
+  celebrating: boolean;
+  notificationInterval: number; 
+  setNotificationInterval: (minutes: number) => void;
+  isEvolutionAnimating: boolean;
+}
+
+const stageThresholds = {
+  1: 9,    // Stage 1 to 2: 9 clicks
+  2: 24,   // Stage 2 to 3: 24 clicks
+  3: 49,   // Stage 3 to 4: 49 clicks
+  4: 199,  // Stage 4 to 5: 199 clicks
+  5: Infinity // Final stage
+};
+
+const SlothContext = createContext<SlothContextType | undefined>(undefined);
+
+export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Initialize state from localStorage if available
+  const [stage, setStage] = useState<SlothStage>(() => {
+    const savedStage = localStorage.getItem('slothStage');
+    return savedStage ? Number(savedStage) as SlothStage : 1;
+  });
+  
+  const [clicks, setClicks] = useState(() => {
+    const savedClicks = localStorage.getItem('slothClicks');
+    return savedClicks ? Number(savedClicks) : 0;
+  });
+  
+  const [totalClicks, setTotalClicks] = useState(() => {
+    const savedTotal = localStorage.getItem('slothTotalClicks');
+    return savedTotal ? Number(savedTotal) : 0;
+  });
+  
+  const [notificationInterval, setNotificationInterval] = useState(() => {
+    const savedInterval = localStorage.getItem('notificationInterval');
+    return savedInterval ? Number(savedInterval) : 30; // Default 30 minutes
+  });
+  
+  const [showNotification, setShowNotification] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const [isEvolutionAnimating, setIsEvolutionAnimating] = useState(false);
+  
+  // Calculate clicks needed for next stage
+  const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
+  
+  // Save state to localStorage when it changes
+  useEffect(() => {
+    localStorage.setItem('slothStage', String(stage));
+    localStorage.setItem('slothClicks', String(clicks));
+    localStorage.setItem('slothTotalClicks', String(totalClicks));
+    localStorage.setItem('notificationInterval', String(notificationInterval));
+  }, [stage, clicks, totalClicks, notificationInterval]);
+  
+  // Setup notification timer
+  useEffect(() => {
+    if (notificationInterval <= 0) return;
+    
+    const intervalId = setInterval(() => {
+      triggerNotification();
+    }, notificationInterval * 60 * 1000); // Convert minutes to milliseconds
+    
+    return () => clearInterval(intervalId);
+  }, [notificationInterval]);
+  
+  // Play notification sound
+  const playNotificationSound = () => {
+    const audio = new Audio('/notification.mp3');
+    audio.play().catch(error => {
+      console.error('Failed to play notification sound:', error);
+    });
+  };
+  
+  const triggerNotification = () => {
+    setShowNotification(true);
+    playNotificationSound();
+  };
+  
+  const dismissNotification = () => {
+    setShowNotification(false);
+  };
+  
+  const fixPosture = () => {
+    if (isEvolutionAnimating) return; // Prevent clicks during evolution animation
+    
+    dismissNotification();
+    
+    const newTotalClicks = totalClicks + 1;
+    setTotalClicks(newTotalClicks);
+    
+    const newClicks = clicks + 1;
+    
+    // Check if evolving to next stage
+    if (stage < 5 && newClicks >= stageThresholds[stage]) {
+      // Start evolution animation
+      setIsEvolutionAnimating(true);
+      
+      // Set timeout to complete evolution after animation
+      setTimeout(() => {
+        const newStage = (stage + 1) as SlothStage;
+        setStage(newStage);
+        setClicks(0); // Reset clicks for new stage
+        setCelebrating(true);
+        
+        toast.success(`Sloth evolved to Stage ${newStage}!`, {
+          position: "top-center",
+          duration: 5000,
+        });
+        
+        // End celebration after animation
+        setTimeout(() => {
+          setCelebrating(false);
+          setIsEvolutionAnimating(false);
+        }, 3000);
+      }, 2000); // Matches animation duration
+    } else {
+      // Just increment clicks without evolution
+      setClicks(newClicks);
+    }
+  };
+  
+  return (
+    <SlothContext.Provider
+      value={{
+        stage,
+        clicks,
+        clicksToNextStage,
+        totalClicks,
+        fixPosture,
+        showNotification,
+        dismissNotification,
+        triggerNotification,
+        celebrating,
+        notificationInterval,
+        setNotificationInterval,
+        isEvolutionAnimating,
+      }}
+    >
+      {children}
+    </SlothContext.Provider>
+  );
+};
+
+export const useSloth = (): SlothContextType => {
+  const context = useContext(SlothContext);
+  if (context === undefined) {
+    throw new Error('useSloth must be used within a SlothProvider');
+  }
+  return context;
+};
