@@ -14,7 +14,7 @@ const Header = ({ className }: HeaderProps) => {
   return (
     <header className={cn("flex items-center justify-center mb-8", className)}>
       <div className="flex items-center bg-purple-300 px-4 py-2 rounded-full shadow-sm">
-        <Link to="/" className="rounded-full bg-white p-2 mr-3 transition-colors hover:bg-purple-200">
+        <Link to="/" className="rounded-full bg-white p-2 mr-3 transition-colors hover:bg-purple-300 hover:text-white">
           <Home className="h-5 w-5 text-purple-400" />
         </Link>
         <SettingsDropdown />
