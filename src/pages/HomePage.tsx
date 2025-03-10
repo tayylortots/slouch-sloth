@@ -3,8 +3,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Clouds from '@/components/Clouds';
+import { HelpCircle } from 'lucide-react';
 
 const HomePage = () => {
+  const handleShowWelcomeGuide = () => {
+    // @ts-ignore
+    if (window.resetWelcomeScreen) {
+      // @ts-ignore
+      window.resetWelcomeScreen();
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
       {/* Clouds */}
@@ -19,11 +28,22 @@ const HomePage = () => {
           Help Sloth fix his posture by fixing yours.
         </p>
         
-        <Link to="/app">
-          <Button className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold animate-fade-in animation-delay-200">
-            Start
+        <div className="flex flex-col gap-4 items-center animate-fade-in animation-delay-200">
+          <Link to="/app">
+            <Button className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold">
+              Start
+            </Button>
+          </Link>
+          
+          <Button 
+            variant="outline" 
+            onClick={handleShowWelcomeGuide}
+            className="border-purple-300 text-purple-500 hover:bg-purple-100 flex items-center gap-2"
+          >
+            <HelpCircle className="h-4 w-4" />
+            Show Welcome Guide
           </Button>
-        </Link>
+        </div>
       </div>
       
       {/* Sloth PNG Image - positioned to bleed off the bottom of the page with no gap */}
