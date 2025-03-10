@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -169,7 +170,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (isTest) {
       playNotificationSound();
       toast.success("Posture Check! Test notification works correctly.", {
-        position: "top-center",
+        position: "bottom-left",
         duration: 5000,
         icon: "🦥",
       });
