@@ -16,7 +16,7 @@ const HomePage = () => {
       <div className="absolute top-1/4 -right-10 opacity-80">
         <CloudSVG />
       </div>
-      <div className="absolute -bottom-10 -left-20 opacity-80 transform scale-150">
+      <div className="absolute left-0 bottom-1/3 opacity-80 transform scale-150">
         <CloudSVG />
       </div>
       
