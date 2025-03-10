@@ -23,47 +23,46 @@ const SlothIllustration = () => {
     // Get the filename for the current stage
     const filename = slothImages[stage];
     
-    // Define possible image paths to try (relative to public directory)
-    const paths = [
-      `/lovable-uploads/${filename}`,  // Try uploads directory first
-      `/${filename}`                   // Try root as fallback
-    ];
+    // Use only relative paths, without domain
+    // Strip any domain part if it exists (to ensure we're using relative paths)
+    const cleanPath = `/lovable-uploads/${filename}`;
     
-    // Try loading the image from each path until one succeeds
-    let currentPathIndex = 0;
+    console.log(`Attempting to load sloth image: ${cleanPath}`);
     
-    const tryLoadImage = () => {
-      if (currentPathIndex >= paths.length) {
-        // All paths failed
-        console.error('All image paths failed to load');
-        setImageError(true);
-        setImageSrc(null);
-        return;
-      }
+    // Create new image element to test loading
+    const img = new Image();
+    
+    img.onload = () => {
+      console.log(`Successfully loaded image from: ${cleanPath}`);
+      setImageSrc(cleanPath);
+      setImageError(false);
+    };
+    
+    img.onerror = () => {
+      console.error(`Failed to load sloth image from: ${cleanPath}`);
+      // Try alternate path
+      const altPath = `/${filename}`;
+      console.log(`Trying alternate path: ${altPath}`);
       
-      const pathToTry = paths[currentPathIndex];
-      console.log(`Trying to load image from: ${pathToTry}`);
-      
-      const img = new Image();
-      
-      img.onload = () => {
-        console.log(`Successfully loaded image from: ${pathToTry}`);
-        setImageSrc(pathToTry);
+      const altImg = new Image();
+      altImg.onload = () => {
+        console.log(`Successfully loaded image from alternate path: ${altPath}`);
+        setImageSrc(altPath);
         setImageError(false);
       };
       
-      img.onerror = () => {
-        console.error(`Failed to load image from: ${pathToTry}`);
-        currentPathIndex++;
-        tryLoadImage(); // Try next path
+      altImg.onerror = () => {
+        console.error(`Failed to load sloth image from alternate path: ${altPath}`);
+        setImageError(true);
+        setImageSrc(null);
       };
       
-      // Set the src to trigger the load attempt
-      img.src = pathToTry;
+      altImg.src = altPath;
     };
     
-    // Start trying to load the image
-    tryLoadImage();
+    // Force the path to be relative by ensuring it starts with / 
+    img.src = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+    
   }, [stage]);
   
   return (

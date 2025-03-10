@@ -21,18 +21,19 @@ const preloadImages = () => {
     'Stage 5.png'
   ];
   
-  // Try both potential paths for each image
+  // Use consistent path approach for preloading
   imageNames.forEach(name => {
-    const paths = [
-      `/lovable-uploads/${name}`,
-      `/${name}`
-    ];
+    // Primary path
+    const primaryPath = `/lovable-uploads/${name}`;
+    const img1 = new Image();
+    img1.src = primaryPath;
+    console.log(`Preloading image: ${primaryPath}`);
     
-    paths.forEach(path => {
-      const img = new Image();
-      img.src = path;
-      console.log(`Preloading image: ${path}`);
-    });
+    // Fallback path
+    const fallbackPath = `/${name}`;
+    const img2 = new Image();
+    img2.src = fallbackPath;
+    console.log(`Preloading fallback image: ${fallbackPath}`);
   });
 };
 
