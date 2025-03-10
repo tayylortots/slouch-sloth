@@ -37,9 +37,9 @@ const HomePage = () => {
       </div>
       
       {/* Sloth PNG Image - positioned below the button and bottom half bleeds off the page */}
-      <div className="mt-8 relative z-0" style={{ marginBottom: "-20%" }}>
+      <div className="mt-8 relative z-0" style={{ marginBottom: "-30%" }}>
         <img 
-          src="/lovable-uploads/c10789bb-3fdb-4246-947a-52a2ae6766d2.png" 
+          src="/lovable-uploads/cd65d672-db80-4bd1-8a08-a3d5edfeb512.png" 
           alt="Sloth Character" 
           className="w-64 md:w-80"
         />
