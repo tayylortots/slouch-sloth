@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { SlothProvider, useSloth } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
@@ -36,18 +37,20 @@ const IndexContent = () => {
     <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
       <Clouds />
       
-      <Header />
+      <div className="animate-fade-in">
+        <Header />
+      </div>
     
       <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
-        <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px]">
+        <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px] animate-fade-in animation-delay-100">
           <SlothIllustration />
         </div>
         
-        <div className="mb-6">
+        <div className="mb-6 animate-fade-in animation-delay-200">
           <ProgressTracker />
         </div>
         
-        <footer className="text-center text-xs text-sloth-muted pb-4">
+        <footer className="text-center text-xs text-sloth-muted pb-4 animate-fade-in animation-delay-300">
           <p>Slouch Sloth &copy; {new Date().getFullYear()}</p>
         </footer>
       </main>
