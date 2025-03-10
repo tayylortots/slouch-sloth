@@ -6,15 +6,14 @@ import PostureNotification from '@/components/PostureNotification';
 import ProgressTracker from '@/components/ProgressTracker';
 import Settings from '@/components/Settings';
 import WelcomeScreen from '@/components/WelcomeScreen';
+import Header from '@/components/Header';
+import StartOver from '@/components/StartOver';
 
 const Index = () => {
   return (
     <SlothProvider>
       <div className="min-h-screen flex flex-col px-4 py-6 md:py-10">
-        <header className="text-center mb-8">
-          <h1 className="text-2xl font-medium">Slouch Sloth</h1>
-          <p className="text-sloth-muted text-sm mt-1">Your friendly posture reminder</p>
-        </header>
+        <Header />
       
         <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
           {/* Sloth illustration takes most of the space */}
@@ -28,8 +27,13 @@ const Index = () => {
           </div>
           
           {/* Settings */}
-          <div className="mb-10">
+          <div className="mb-4">
             <Settings />
+          </div>
+          
+          {/* Start over button */}
+          <div className="mb-10 max-w-md mx-auto w-full">
+            <StartOver />
           </div>
           
           <footer className="text-center text-xs text-sloth-muted pb-4">

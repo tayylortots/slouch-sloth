@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -19,6 +18,7 @@ interface SlothContextType {
   isEvolutionAnimating: boolean;
   soundEnabled: boolean;
   setSoundNotifications: (enabled: boolean) => void;
+  resetProgress: () => void;
 }
 
 const stageThresholds = {
@@ -148,6 +148,17 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
   
+  // Reset all progress
+  const resetProgress = () => {
+    setStage(1);
+    setClicks(0);
+    setTotalClicks(0);
+    
+    toast.success("Your progress has been reset!", {
+      position: "top-center",
+    });
+  };
+  
   return (
     <SlothContext.Provider
       value={{
@@ -165,6 +176,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isEvolutionAnimating,
         soundEnabled,
         setSoundNotifications,
+        resetProgress,
       }}
     >
       {children}
