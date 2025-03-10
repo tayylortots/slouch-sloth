@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Clouds from '@/components/Clouds';
 import WelcomeScreen from '@/components/WelcomeScreen';
+import { SlothProvider } from '@/context/SlothContext';
 
 const HomePage = () => {
   const [showWelcomeGuide, setShowWelcomeGuide] = useState(false);
@@ -56,9 +57,11 @@ const HomePage = () => {
 
       {/* Welcome Screen */}
       {showWelcomeGuide && (
-        <WelcomeScreen 
-          onClose={() => setShowWelcomeGuide(false)}
-        />
+        <SlothProvider>
+          <WelcomeScreen 
+            onClose={() => setShowWelcomeGuide(false)}
+          />
+        </SlothProvider>
       )}
     </div>
   );
