@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
@@ -9,7 +10,7 @@ const slothImages = {
   2: 'lovable-uploads/8f907c7b-ef98-4827-82c9-124468715075.png', // Stage 2 (still pretty hunched)
   3: 'lovable-uploads/0eaeb9ce-4487-43e1-a4c0-84461dcbad8f.png', // Stage 3 (slightly hunched)
   4: 'lovable-uploads/53f3b408-15b0-4983-8938-0d27bfdd6da0.png', // Stage 4 (almost straight)
-  5: 'lovable-uploads/4d745f41-720e-4b92-9279-4989337849e3.png'  // Perfect posture (stage 5) - updated to new image
+  5: 'lovable-uploads/79b78c21-7c76-4519-aeb0-9542d591756f.png'  // Perfect posture (stage 5)
 };
 
 const SlothIllustration = () => {

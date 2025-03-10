@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,7 @@ const HomePage = () => {
       {/* Sloth PNG Image - positioned to bleed off the bottom of the page with no gap */}
       <div className="mt-8 absolute bottom-0 z-0 animate-fade-in animation-delay-300">
         <img 
-          src="/lovable-uploads/4d745f41-720e-4b92-9279-4989337849e3.png" 
+          src="/lovable-uploads/cd65d672-db80-4bd1-8a08-a3d5edfeb512.png" 
           alt="Sloth Character" 
           className="w-64 md:w-80"
         />
