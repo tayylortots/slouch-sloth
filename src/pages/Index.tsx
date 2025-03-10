@@ -8,11 +8,15 @@ import Settings from '@/components/Settings';
 import WelcomeScreen from '@/components/WelcomeScreen';
 import Header from '@/components/Header';
 import StartOver from '@/components/StartOver';
+import Clouds from '@/components/Clouds';
 
 const Index = () => {
   return (
     <SlothProvider>
-      <div className="min-h-screen flex flex-col px-4 py-6 md:py-10">
+      <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
+        {/* Add clouds in same position as homepage */}
+        <Clouds />
+        
         <Header />
       
         <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
