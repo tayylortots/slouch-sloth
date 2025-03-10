@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
 
 // Map each stage to its corresponding sloth image
 const slothImages = {
-  1: '/lovable-uploads/2a321da0-67b8-45be-abbc-accc7c6f8447.png', // Most hunched (stage 1) - updated with new image
+  1: '/lovable-uploads/7e3ede7d-d927-4ce5-9eeb-66809d07c6ea.png', // Most hunched (stage 1) - updated with new image
   2: '/lovable-uploads/8f907c7b-ef98-4827-82c9-124468715075.png', // Stage 2 (still pretty hunched)
   3: '/lovable-uploads/0eaeb9ce-4487-43e1-a4c0-84461dcbad8f.png', // Stage 3 (slightly hunched)
   4: '/lovable-uploads/53f3b408-15b0-4983-8938-0d27bfdd6da0.png', // Stage 4 (almost straight)
@@ -16,6 +15,7 @@ const SlothIllustration = () => {
   const { stage, celebrating, isEvolutionAnimating } = useSloth();
   const [prevStage, setPrevStage] = useState(stage);
   const [showOldSloth, setShowOldSloth] = useState(false);
+  const [imageError, setImageError] = useState(false);
   
   // Handle animation between stages
   useEffect(() => {
@@ -31,6 +31,11 @@ const SlothIllustration = () => {
     }
   }, [stage, prevStage]);
   
+  // Clear image error state when stage changes
+  useEffect(() => {
+    setImageError(false);
+  }, [stage]);
+  
   // Debug the current stage and image path
   console.log('Current stage:', stage, 'Image path:', slothImages[stage]);
   
@@ -45,16 +50,20 @@ const SlothIllustration = () => {
           !isEvolutionAnimating && "animate-float"
         )}
       >
-        {slothImages[stage] && (
+        {slothImages[stage] && !imageError ? (
           <img 
             src={slothImages[stage]} 
             alt={`Sloth at posture stage ${stage}`}
             className="w-full h-auto max-w-md relative z-10"
             onError={(e) => {
               console.error('Image failed to load:', e);
-              e.currentTarget.src = '/placeholder.svg'; // Fallback image
+              setImageError(true);
             }}
           />
+        ) : (
+          <div className="w-full h-64 max-w-md flex items-center justify-center bg-gray-100 rounded-md relative z-10">
+            <p className="text-gray-500">Sloth is taking a nap... 🦥</p>
+          </div>
         )}
         
         {/* Glow effect behind sloth */}
@@ -75,7 +84,6 @@ const SlothIllustration = () => {
               style={{ animationDelay: '1s' }}
               onError={(e) => {
                 console.error('Evolution image failed to load:', e);
-                e.currentTarget.src = '/placeholder.svg'; // Fallback image
               }}
             />
           )}
