@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 
-// Map each stage to its corresponding sloth image
+// Map each stage to its corresponding sloth image filename
 const slothImages = {
   1: 'Stage 1.png', // Most hunched (stage 1)
   2: 'Stage 2.png', // Stage 2 (still pretty hunched)
@@ -13,53 +13,75 @@ const slothImages = {
 
 const SlothIllustration = () => {
   const { stage, celebrating, isEvolutionAnimating } = useSloth();
+  const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
   
-  // Clear image error state when stage changes
   useEffect(() => {
+    // Reset error state and set up image paths when stage changes
     setImageError(false);
-    console.log('Stage changed to:', stage);
+    
+    // Try different potential paths for the image
+    const filename = slothImages[stage];
+    const paths = [
+      `/lovable-uploads/${filename}`,  // Try the lovable-uploads directory first
+      `/${filename}`                   // Try root directory as fallback
+    ];
+    
+    // Load and test the image
+    const img = new Image();
+    let pathIndex = 0;
+    
+    const tryNextPath = () => {
+      if (pathIndex < paths.length) {
+        const path = paths[pathIndex];
+        console.log(`Trying to load image from: ${path}`);
+        img.src = path;
+        pathIndex++;
+      } else {
+        // All paths failed
+        console.error('All image paths failed to load');
+        setImageError(true);
+        setImageSrc(null);
+      }
+    };
+    
+    img.onload = () => {
+      console.log(`Successfully loaded image from: ${img.src}`);
+      setImageSrc(img.src);
+      setImageError(false);
+    };
+    
+    img.onerror = () => {
+      console.error(`Failed to load image from: ${img.src}`);
+      tryNextPath();
+    };
+    
+    // Start trying paths
+    tryNextPath();
+    
+    return () => {
+      // Clean up
+      img.onload = null;
+      img.onerror = null;
+    };
   }, [stage]);
-  
-  // Construct the image path correctly to handle both development and production environments
-  const getImagePath = (filename) => {
-    // First try the direct path (for production builds)
-    return `/lovable-uploads/${filename}`;
-  };
-
-  const currentImagePath = getImagePath(slothImages[stage]);
-  
-  // Debug the current stage and image path
-  console.log('Current stage:', stage, 'Image path:', currentImagePath);
   
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      {/* Display the sloth image or error message */}
       <div className="relative">
-        {!imageError ? (
+        {!imageError && imageSrc ? (
           <img 
-            src={currentImagePath} 
+            src={imageSrc} 
             alt={`Sloth at posture stage ${stage}`}
-            className="w-full h-auto max-w-xs relative z-10" // Changed from max-w-md to max-w-xs (25% smaller)
-            onError={(e) => {
-              console.error('Image failed to load:', (e.target as HTMLImageElement).src);
-              setImageError(true);
-              
-              // Try fallback path if main path fails
-              if (currentImagePath.startsWith('/lovable-uploads/')) {
-                const fallbackPath = currentImagePath.replace('/lovable-uploads/', '/');
-                console.log('Attempting fallback path:', fallbackPath);
-                (e.target as HTMLImageElement).src = fallbackPath;
-              }
-            }}
+            className="w-full h-auto max-w-xs relative z-10" // max-w-xs for smaller size
           />
         ) : (
-          <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4"> {/* Changed from max-w-md to max-w-xs */}
+          <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
-              <p className="mt-1 break-all">Attempted URL: {currentImagePath}</p>
-              <p className="mt-4">Please ensure the images exist in public/lovable-uploads/ directory</p>
+              <p className="mt-4">Make sure the images exist in the public/lovable-uploads/ directory</p>
+              <p className="mt-2">Try refreshing the page or check the console for more details</p>
             </div>
           </div>
         )}

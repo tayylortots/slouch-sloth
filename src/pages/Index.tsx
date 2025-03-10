@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SlothProvider } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
 import PostureNotification from '@/components/PostureNotification';
@@ -11,7 +11,37 @@ import StartOver from '@/components/StartOver';
 import Clouds from '@/components/Clouds';
 import CongratulationsModal from '@/components/CongratulationsModal';
 
+// Preload all sloth images
+const preloadImages = () => {
+  const imageNames = [
+    'Stage 1.png',
+    'Stage 2.png',
+    'Stage 3.png',
+    'Stage 4.png',
+    'Stage 5.png'
+  ];
+  
+  // Try both potential paths for each image
+  imageNames.forEach(name => {
+    const paths = [
+      `/lovable-uploads/${name}`,
+      `/${name}`
+    ];
+    
+    paths.forEach(path => {
+      const img = new Image();
+      img.src = path;
+      console.log(`Preloading image: ${path}`);
+    });
+  });
+};
+
 const Index = () => {
+  // Preload images when the component mounts
+  useEffect(() => {
+    preloadImages();
+  }, []);
+
   return (
     <SlothProvider>
       <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
