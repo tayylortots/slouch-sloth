@@ -37,20 +37,20 @@ const IndexContent = () => {
     <div className="min-h-screen flex flex-col px-4 py-6 md:py-10 bg-purple-100 relative overflow-hidden">
       <Clouds />
       
-      <div className="animate-fade-in">
+      <div className="fade-in" style={{ animationDelay: '100ms' }}>
         <Header />
       </div>
     
       <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
-        <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px] animate-fade-in animation-delay-100">
+        <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px] fade-in" style={{ animationDelay: '200ms' }}>
           <SlothIllustration />
         </div>
         
-        <div className="mb-6 animate-fade-in animation-delay-200">
+        <div className="mb-6 fade-in" style={{ animationDelay: '300ms' }}>
           <ProgressTracker />
         </div>
         
-        <footer className="text-center text-xs text-sloth-muted pb-4 animate-fade-in animation-delay-300">
+        <footer className="text-center text-xs text-sloth-muted pb-4 fade-in" style={{ animationDelay: '400ms' }}>
           <p>Slouch Sloth &copy; {new Date().getFullYear()}</p>
         </footer>
       </main>

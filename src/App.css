@@ -24,6 +24,8 @@ body {
 .fade-in {
   opacity: 0;
   animation: fadeIn 600ms ease-in-out forwards;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 @keyframes fadeIn {
