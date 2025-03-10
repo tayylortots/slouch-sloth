@@ -7,6 +7,19 @@ import { CheckCircle, BellRing } from 'lucide-react';
 const PostureNotification = () => {
   const { showNotification, dismissNotification, fixPosture } = useSloth();
 
+  // Play notification sound when notification appears
+  useEffect(() => {
+    if (showNotification) {
+      const audio = new Audio('/notification.mp3');
+      audio.volume = 0.7; // Set volume to 70%
+      
+      // Try playing the sound
+      audio.play().catch(error => {
+        console.error('Failed to play notification sound:', error);
+      });
+    }
+  }, [showNotification]);
+
   // Escape key to dismiss
   useEffect(() => {
     const handleEscapeKey = (event: KeyboardEvent) => {

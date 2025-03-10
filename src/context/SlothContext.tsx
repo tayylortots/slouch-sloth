@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -126,10 +127,30 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const playNotificationSound = () => {
     if (!soundEnabled) return;
     
-    const audio = new Audio('/notification.mp3');
-    audio.play().catch(error => {
-      console.error('Failed to play notification sound:', error);
-    });
+    try {
+      const audio = new Audio('/notification.mp3');
+      audio.volume = 0.7; // Set volume to 70%
+      
+      // Using a promise to better handle playback errors
+      const playPromise = audio.play();
+      
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            console.log('Notification sound played successfully');
+          })
+          .catch(error => {
+            console.error('Failed to play notification sound:', error);
+            // Show a toast if sound fails to play but is enabled
+            toast.error("Couldn't play notification sound. Click to test notifications again.", {
+              position: "bottom-right",
+              duration: 3000,
+            });
+          });
+      }
+    } catch (error) {
+      console.error('Error setting up audio:', error);
+    }
   };
   
   const triggerNotification = () => {
