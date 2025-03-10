@@ -45,11 +45,8 @@ const ReminderCountdown = () => {
     const minutes = Math.floor(timeRemaining / (1000 * 60));
     const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
     
-    if (minutes > 0) {
-      return `${minutes} min${minutes !== 1 ? 's' : ''} until next reminder`;
-    } else {
-      return "Less than a minute until next reminder";
-    }
+    // Format with minutes and seconds
+    return `${minutes}:${seconds.toString().padStart(2, '0')} until next reminder`;
   };
   
   return (
