@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import SettingsDropdown from '@/components/SettingsDropdown';
+import StartOver from '@/components/StartOver';
 
 interface HeaderProps {
   className?: string;
@@ -18,6 +19,7 @@ const Header = ({ className }: HeaderProps) => {
           <Home className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Link>
         <SettingsDropdown />
+        <StartOver className="ml-3" />
       </div>
     </header>
   );

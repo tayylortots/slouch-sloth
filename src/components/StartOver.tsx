@@ -15,7 +15,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from '@/components/ui/button';
 
-const StartOver = () => {
+interface StartOverProps {
+  className?: string;
+}
+
+const StartOver = ({ className }: StartOverProps) => {
   const { resetProgress } = useSloth();
   const [open, setOpen] = useState(false);
   
@@ -28,11 +32,11 @@ const StartOver = () => {
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button 
-          variant="outline-purple" 
-          className="w-full"
+          variant="ghost" 
+          size="icon"
+          className={cn("rounded-md bg-sloth-accent hover:bg-purple-300 hover:text-white group", className)}
         >
-          <RefreshCcw className="h-4 w-4 mr-2" />
-          Start Over
+          <RefreshCcw className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent className="glass">
