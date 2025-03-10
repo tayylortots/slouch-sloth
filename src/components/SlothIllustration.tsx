@@ -35,14 +35,14 @@ const SlothIllustration = () => {
           <img 
             src={currentImagePath} 
             alt={`Sloth at posture stage ${stage}`}
-            className="w-full h-auto max-w-md relative z-10"
+            className="w-full h-auto max-w-xs relative z-10" // Changed from max-w-md to max-w-xs (25% smaller)
             onError={(e) => {
               console.error('Image failed to load:', (e.target as HTMLImageElement).src);
               setImageError(true);
             }}
           />
         ) : (
-          <div className="w-full h-64 max-w-md flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
+          <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4"> {/* Changed from max-w-md to max-w-xs */}
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
