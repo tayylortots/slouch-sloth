@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 // Map each stage to its corresponding sloth image
 const slothImages = {
-  1: '/lovable-uploads/7e3ede7d-d927-4ce5-9eeb-66809d07c6ea.png', // Most hunched (stage 1) - updated with new image
+  1: '/lovable-uploads/7e3ede7d-d927-4ce5-9eeb-66809d07c6ea.png', // Most hunched (stage 1)
   2: '/lovable-uploads/8f907c7b-ef98-4827-82c9-124468715075.png', // Stage 2 (still pretty hunched)
   3: '/lovable-uploads/0eaeb9ce-4487-43e1-a4c0-84461dcbad8f.png', // Stage 3 (slightly hunched)
   4: '/lovable-uploads/53f3b408-15b0-4983-8938-0d27bfdd6da0.png', // Stage 4 (almost straight)
@@ -37,23 +37,25 @@ const SlothIllustration = () => {
     setImageError(false);
   }, [stage]);
   
-  // Try to preload images
-  useEffect(() => {
-    // Preload current stage image
-    const img = new Image();
-    img.src = slothImages[stage];
-    
-    // Log when the image is loaded or fails
-    img.onload = () => console.log('Image preloaded successfully:', img.src);
-    img.onerror = (e) => console.error('Image preload failed:', e);
-    
-  }, [stage]);
-  
   // Debug the current stage and image path
   console.log('Current stage:', stage, 'Image path:', slothImages[stage]);
   
-  // Render a basic image element to check if it would load directly
-  const testImageUrl = slothImages[stage];
+  // Correctly build the image URL with the full path
+  const imageUrl = slothImages[stage];
+  
+  // Preload image
+  useEffect(() => {
+    const preloadImage = () => {
+      const img = new Image();
+      img.src = imageUrl;
+      img.onload = () => console.log('Image preloaded successfully:', imageUrl);
+      img.onerror = (e) => console.error('Image preload failed:', e);
+    };
+    
+    if (imageUrl) {
+      preloadImage();
+    }
+  }, [imageUrl]);
   
   return (
     <div className="relative w-full h-full flex items-center justify-center">
@@ -66,21 +68,23 @@ const SlothIllustration = () => {
           !isEvolutionAnimating && "animate-float"
         )}
       >
-        {slothImages[stage] && !imageError ? (
+        {imageUrl && !imageError ? (
           <img 
-            src={testImageUrl} 
+            src={imageUrl} 
             alt={`Sloth at posture stage ${stage}`}
             className="w-full h-auto max-w-md relative z-10"
             onError={(e) => {
-              console.error('Image failed to load:', e, 'URL:', testImageUrl);
+              console.error('Image failed to load:', e, 'URL:', imageUrl);
               setImageError(true);
             }}
           />
         ) : (
-          <div className="w-full h-64 max-w-md flex items-center justify-center bg-gray-100 rounded-md relative z-10">
-            <p className="text-gray-500">Sloth is taking a nap... 🦥</p>
-            <div className="mt-4 text-xs text-gray-400">
-              Failed to load: {testImageUrl}
+          <div className="w-full h-64 max-w-md flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
+            <p className="text-gray-500 mb-4">Sloth is taking a nap... 🦥</p>
+            <div className="text-xs text-gray-400 text-center">
+              <p>Failed to load image for stage {stage}</p>
+              <p className="mt-1 break-all">Attempted URL: {imageUrl}</p>
+              <p className="mt-4">Try checking if the image exists at this path in the public folder</p>
             </div>
           </div>
         )}

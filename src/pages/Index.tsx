@@ -17,7 +17,7 @@ const Index = () => {
       
         <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full">
           {/* Sloth illustration takes most of the space */}
-          <div className="flex-1 flex items-center justify-center mb-8">
+          <div className="flex-1 flex items-center justify-center mb-8 min-h-[300px]">
             <SlothIllustration />
           </div>
           
