@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
@@ -36,8 +37,23 @@ const SlothIllustration = () => {
     setImageError(false);
   }, [stage]);
   
+  // Try to preload images
+  useEffect(() => {
+    // Preload current stage image
+    const img = new Image();
+    img.src = slothImages[stage];
+    
+    // Log when the image is loaded or fails
+    img.onload = () => console.log('Image preloaded successfully:', img.src);
+    img.onerror = (e) => console.error('Image preload failed:', e);
+    
+  }, [stage]);
+  
   // Debug the current stage and image path
   console.log('Current stage:', stage, 'Image path:', slothImages[stage]);
+  
+  // Render a basic image element to check if it would load directly
+  const testImageUrl = slothImages[stage];
   
   return (
     <div className="relative w-full h-full flex items-center justify-center">
@@ -52,17 +68,20 @@ const SlothIllustration = () => {
       >
         {slothImages[stage] && !imageError ? (
           <img 
-            src={slothImages[stage]} 
+            src={testImageUrl} 
             alt={`Sloth at posture stage ${stage}`}
             className="w-full h-auto max-w-md relative z-10"
             onError={(e) => {
-              console.error('Image failed to load:', e);
+              console.error('Image failed to load:', e, 'URL:', testImageUrl);
               setImageError(true);
             }}
           />
         ) : (
           <div className="w-full h-64 max-w-md flex items-center justify-center bg-gray-100 rounded-md relative z-10">
             <p className="text-gray-500">Sloth is taking a nap... 🦥</p>
+            <div className="mt-4 text-xs text-gray-400">
+              Failed to load: {testImageUrl}
+            </div>
           </div>
         )}
         
