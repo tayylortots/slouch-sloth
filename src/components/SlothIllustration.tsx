@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { cn } from '@/lib/utils';
 
-// Map each stage to its corresponding sloth image - with correct leading slashes
+// Map each stage to its corresponding sloth image
 const slothImages = {
   1: '/lovable-uploads/Stage 1.png', // Most hunched (stage 1)
   2: '/lovable-uploads/Stage 2.png', // Stage 2 (still pretty hunched)
@@ -35,14 +35,14 @@ const SlothIllustration = () => {
           <img 
             src={currentImagePath} 
             alt={`Sloth at posture stage ${stage}`}
-            className="w-full h-auto max-w-xs relative z-10" 
+            className="w-full h-auto max-w-xs relative z-10" // Changed from max-w-md to max-w-xs (25% smaller)
             onError={(e) => {
               console.error('Image failed to load:', (e.target as HTMLImageElement).src);
               setImageError(true);
             }}
           />
         ) : (
-          <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
+          <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4"> {/* Changed from max-w-md to max-w-xs */}
             <p className="text-gray-500 mb-4">Sloth image could not be loaded 🦥</p>
             <div className="text-xs text-gray-400 text-center">
               <p>Failed to load image for stage {stage}</p>
