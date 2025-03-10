@@ -160,3 +160,17 @@
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-purple-400/50;
 }
+
+/* Improved toggle accessibility */
+[data-state="checked"] {
+  @apply bg-purple-400;
+}
+
+[data-state="unchecked"] {
+  @apply bg-slate-400;
+}
+
+/* Improve tooltip contrast */
+.radix-tooltip-content {
+  @apply bg-slate-800 text-white border border-slate-700;
+}
