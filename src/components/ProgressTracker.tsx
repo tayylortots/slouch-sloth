@@ -34,15 +34,15 @@ const ProgressTracker = () => {
       <div className="glass p-5 rounded-xl mb-4">
         <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-1">
-            <h3 className="font-medium text-sm text-sloth-muted">Current Progress</h3>
             <Tooltip>
               <TooltipTrigger asChild>
                 <InfoIcon className="h-4 w-4 text-sloth-muted cursor-help" />
               </TooltipTrigger>
-              <TooltipContent className="bg-white text-slate-800">
+              <TooltipContent>
                 <p className="text-xs">Progress is automatically saved</p>
               </TooltipContent>
             </Tooltip>
+            <h3 className="font-medium text-sm text-sloth-muted">Current Progress</h3>
           </div>
           {stage < 5 ? (
             <span className="text-xs font-medium px-2 py-1 rounded-full bg-sloth-accent text-sloth-primary">
