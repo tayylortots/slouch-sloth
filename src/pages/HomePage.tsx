@@ -21,7 +21,7 @@ const HomePage = () => {
       </div>
       
       {/* Content */}
-      <div className="text-center z-10 mt-10 mb-8">
+      <div className="text-center z-10 mb-4">
         <h1 className="text-5xl font-bold font-montserrat text-purple-400 mb-6">
           Slouch Sloth!
         </h1>
@@ -36,13 +36,12 @@ const HomePage = () => {
         </Link>
       </div>
       
-      {/* Sloth PNG Image - positioned to bleed off the bottom of the page */}
-      <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 z-0">
+      {/* Sloth PNG Image - positioned below the button and bottom half bleeds off the page */}
+      <div className="mt-8 relative z-0" style={{ marginBottom: "-20%" }}>
         <img 
           src="/lovable-uploads/d95be1b2-f1e0-48ef-ad40-a5c67de40078.png" 
           alt="Sloth Character" 
           className="w-64 md:w-80"
-          style={{ marginBottom: '-20%' }} // This makes the bottom part bleed off the page
         />
       </div>
     </div>
