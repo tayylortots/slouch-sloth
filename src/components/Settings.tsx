@@ -2,16 +2,28 @@
 import React, { useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
-import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp } from 'lucide-react';
+import { Settings as SettingsIcon, Bell, ChevronDown, ChevronUp, Volume2, VolumeX } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
 const Settings = () => {
-  const { notificationInterval, setNotificationInterval, triggerNotification } = useSloth();
+  const { 
+    notificationInterval, 
+    setNotificationInterval, 
+    triggerNotification,
+    soundEnabled,
+    setSoundNotifications
+  } = useSloth();
+  
   const [isOpen, setIsOpen] = useState(false);
   
   const handleIntervalChange = (value: number[]) => {
     setNotificationInterval(value[0]);
+  };
+  
+  const handleSoundToggle = (checked: boolean) => {
+    setSoundNotifications(checked);
   };
   
   return (
@@ -64,6 +76,23 @@ const Settings = () => {
               <div className="flex justify-between mt-1 text-xs text-sloth-muted">
                 <span>5 min</span>
                 <span>60 min</span>
+              </div>
+            </div>
+            
+            <div className="mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  {soundEnabled ? (
+                    <Volume2 className="h-4 w-4 text-sloth-primary mr-2" />
+                  ) : (
+                    <VolumeX className="h-4 w-4 text-sloth-muted mr-2" />
+                  )}
+                  <h3 className="text-sm font-medium">Sound Notifications</h3>
+                </div>
+                <Switch 
+                  checked={soundEnabled}
+                  onCheckedChange={handleSoundToggle}
+                />
               </div>
             </div>
             

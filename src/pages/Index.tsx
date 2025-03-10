@@ -12,7 +12,7 @@ const Index = () => {
     <SlothProvider>
       <div className="min-h-screen flex flex-col px-4 py-6 md:py-10">
         <header className="text-center mb-8">
-          <h1 className="text-2xl font-medium">Posture Pal</h1>
+          <h1 className="text-2xl font-medium">Slouch Sloth</h1>
           <p className="text-sloth-muted text-sm mt-1">Your friendly posture reminder</p>
         </header>
       
@@ -33,7 +33,7 @@ const Index = () => {
           </div>
           
           <footer className="text-center text-xs text-sloth-muted pb-4">
-            <p>Posture Pal &copy; {new Date().getFullYear()}</p>
+            <p>Slouch Sloth &copy; {new Date().getFullYear()}</p>
           </footer>
         </main>
         

@@ -17,6 +17,8 @@ interface SlothContextType {
   notificationInterval: number; 
   setNotificationInterval: (minutes: number) => void;
   isEvolutionAnimating: boolean;
+  soundEnabled: boolean;
+  setSoundNotifications: (enabled: boolean) => void;
 }
 
 const stageThresholds = {
@@ -51,6 +53,11 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return savedInterval ? Number(savedInterval) : 30; // Default 30 minutes
   });
   
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    const savedSoundSetting = localStorage.getItem('soundEnabled');
+    return savedSoundSetting ? savedSoundSetting === 'true' : true; // Default to true
+  });
+  
   const [showNotification, setShowNotification] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [isEvolutionAnimating, setIsEvolutionAnimating] = useState(false);
@@ -64,7 +71,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('slothClicks', String(clicks));
     localStorage.setItem('slothTotalClicks', String(totalClicks));
     localStorage.setItem('notificationInterval', String(notificationInterval));
-  }, [stage, clicks, totalClicks, notificationInterval]);
+    localStorage.setItem('soundEnabled', String(soundEnabled));
+  }, [stage, clicks, totalClicks, notificationInterval, soundEnabled]);
   
   // Setup notification timer
   useEffect(() => {
@@ -77,8 +85,15 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => clearInterval(intervalId);
   }, [notificationInterval]);
   
+  // Sound notifications setter
+  const setSoundNotifications = (enabled: boolean) => {
+    setSoundEnabled(enabled);
+  };
+  
   // Play notification sound
   const playNotificationSound = () => {
+    if (!soundEnabled) return;
+    
     const audio = new Audio('/notification.mp3');
     audio.play().catch(error => {
       console.error('Failed to play notification sound:', error);
@@ -148,6 +163,8 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         notificationInterval,
         setNotificationInterval,
         isEvolutionAnimating,
+        soundEnabled,
+        setSoundNotifications,
       }}
     >
       {children}
