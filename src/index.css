@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 @tailwind base;
@@ -160,29 +159,4 @@
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-purple-400/50;
-}
-
-/* Improved toggle accessibility */
-[data-state="checked"] {
-  @apply bg-purple-400;
-}
-
-[data-state="unchecked"] {
-  @apply bg-slate-400;
-}
-
-/* Improve tooltip contrast */
-.radix-tooltip-content {
-  @apply bg-slate-800 text-white border border-slate-700;
-}
-
-/* Fast tooltip animations */
-[data-radix-tooltip-trigger-anchor] [data-state="delayed-open"] {
-  animation-duration: 100ms !important;
-  transition-delay: 0ms !important;
-}
-
-[data-radix-tooltip-content] {
-  animation-duration: 100ms !important;
-  transition-duration: 100ms !important;
 }

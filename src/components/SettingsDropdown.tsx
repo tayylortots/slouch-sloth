@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
@@ -123,7 +122,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                 disabled={draftRandomizationEnabled}
               />
               
-              <div className="flex justify-between mt-1 text-xs text-slate-600">
+              <div className="flex justify-between mt-1 text-xs text-sloth-muted">
                 <span>5 min</span>
                 <span>60 min</span>
               </div>
@@ -141,7 +140,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                 />
               </div>
               {draftRandomizationEnabled && (
-                <p className="text-xs text-slate-600 mt-1 ml-6">
+                <p className="text-xs text-sloth-muted mt-1 ml-6">
                   Random intervals between 25 minutes and 2 hours
                 </p>
               )}
@@ -153,7 +152,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                   {draftSoundEnabled ? (
                     <Volume2 className="h-4 w-4 text-sloth-primary mr-2" />
                   ) : (
-                    <VolumeX className="h-4 w-4 text-slate-600 mr-2" />
+                    <VolumeX className="h-4 w-4 text-sloth-muted mr-2" />
                   )}
                   <h3 className="text-sm font-medium">Sound Notifications</h3>
                 </div>
@@ -178,7 +177,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                 onClick={handleConfirm}
                 className={cn(
                   "w-full flex items-center justify-center",
-                  !settingsChanged && "opacity-70 bg-slate-200 text-slate-600 pointer-events-none"
+                  !settingsChanged && "opacity-50 pointer-events-none"
                 )}
                 disabled={!settingsChanged}
               >

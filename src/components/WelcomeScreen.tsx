@@ -135,7 +135,7 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
                   {soundEnabled ? (
                     <Volume2 className="h-5 w-5 text-sloth-primary" />
                   ) : (
-                    <VolumeX className="h-5 w-5 text-slate-600" />
+                    <VolumeX className="h-5 w-5 text-sloth-muted" />
                   )}
                   <span className="font-medium">{soundEnabled ? 'Sound enabled' : 'Sound disabled'}</span>
                 </div>
