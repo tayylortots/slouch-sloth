@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { SlothProvider } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
@@ -12,11 +13,11 @@ import CongratulationsModal from '@/components/CongratulationsModal';
 // Function to preload images to avoid flicker on stage change
 const preloadImages = () => {
   const imageNames = [
-    'Stage 1.png',
-    'Stage 2.png',
-    'Stage 3.png',
-    'Stage 4.png',
-    'Stage 5.png'
+    'Stage_1.png',
+    'Stage_2.png',
+    'Stage_3.png',
+    'Stage_4.png',
+    'Stage_5.png'
   ];
   
   // Preload all images from the lovable-uploads directory
