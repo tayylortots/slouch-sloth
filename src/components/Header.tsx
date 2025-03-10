@@ -12,7 +12,7 @@ interface HeaderProps {
 
 const Header = ({ className }: HeaderProps) => {
   return (
-    <header className={cn("flex items-center justify-center mb-8", className)}>
+    <header className={cn("flex items-center justify-center", className)}>
       <div className="flex items-center glass px-4 py-2 rounded-xl shadow-sm">
         <Link to="/" className="rounded-md bg-sloth-accent p-2 mr-3 transition-colors hover:bg-purple-300 hover:text-white group">
           <Home className="h-5 w-5 text-purple-400 group-hover:text-white" />
