@@ -11,7 +11,7 @@ import StartOver from '@/components/StartOver';
 import Clouds from '@/components/Clouds';
 import CongratulationsModal from '@/components/CongratulationsModal';
 
-// Preload all sloth images
+// Function to preload images to avoid flicker on stage change
 const preloadImages = () => {
   const imageNames = [
     'Stage 1.png',
@@ -21,26 +21,26 @@ const preloadImages = () => {
     'Stage 5.png'
   ];
   
-  // Use consistent path approach for preloading
+  // Preload all images from the lovable-uploads directory
   imageNames.forEach(name => {
-    // Primary path
-    const primaryPath = `/lovable-uploads/${name}`;
-    const img1 = new Image();
-    img1.src = primaryPath;
-    console.log(`Preloading image: ${primaryPath}`);
+    const path = `/lovable-uploads/${name}`;
+    console.log(`Preloading image: ${path}`);
     
-    // Fallback path
-    const fallbackPath = `/${name}`;
-    const img2 = new Image();
-    img2.src = fallbackPath;
-    console.log(`Preloading fallback image: ${fallbackPath}`);
+    // Create new image and set source to trigger browser preload
+    const img = new Image();
+    img.src = path;
   });
 };
 
 const Index = () => {
   // Preload images when the component mounts
   useEffect(() => {
-    preloadImages();
+    // Add a small delay to ensure DOM is fully loaded
+    const timer = setTimeout(() => {
+      preloadImages();
+    }, 100);
+    
+    return () => clearTimeout(timer);
   }, []);
 
   return (

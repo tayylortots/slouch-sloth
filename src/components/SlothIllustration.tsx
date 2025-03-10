@@ -11,6 +11,11 @@ const slothImages = {
   5: 'Stage 5.png'  // Perfect posture (stage 5)
 };
 
+// Utility function to get correct image path
+const getImagePath = (filename: string): string => {
+  return `/lovable-uploads/${filename}`;
+};
+
 const SlothIllustration = () => {
   const { stage, celebrating, isEvolutionAnimating } = useSloth();
   const [imageSrc, setImageSrc] = useState<string | null>(null);
@@ -23,56 +28,31 @@ const SlothIllustration = () => {
     // Get the filename for the current stage
     const filename = slothImages[stage];
     
-    // Use only relative paths, without domain
-    // Strip any domain part if it exists (to ensure we're using relative paths)
-    const cleanPath = `/lovable-uploads/${filename}`;
+    // Set the image source directly without checking if it loads
+    // This approach works better with the browser cache after refresh
+    const path = getImagePath(filename);
+    setImageSrc(path);
     
-    console.log(`Attempting to load sloth image: ${cleanPath}`);
-    
-    // Create new image element to test loading
-    const img = new Image();
-    
-    img.onload = () => {
-      console.log(`Successfully loaded image from: ${cleanPath}`);
-      setImageSrc(cleanPath);
-      setImageError(false);
-    };
-    
-    img.onerror = () => {
-      console.error(`Failed to load sloth image from: ${cleanPath}`);
-      // Try alternate path
-      const altPath = `/${filename}`;
-      console.log(`Trying alternate path: ${altPath}`);
-      
-      const altImg = new Image();
-      altImg.onload = () => {
-        console.log(`Successfully loaded image from alternate path: ${altPath}`);
-        setImageSrc(altPath);
-        setImageError(false);
-      };
-      
-      altImg.onerror = () => {
-        console.error(`Failed to load sloth image from alternate path: ${altPath}`);
-        setImageError(true);
-        setImageSrc(null);
-      };
-      
-      altImg.src = altPath;
-    };
-    
-    // Force the path to be relative by ensuring it starts with / 
-    img.src = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+    // Log for debugging
+    console.log(`Setting sloth image src to: ${path}`);
     
   }, [stage]);
+  
+  // Handle image loading errors
+  const handleImageError = () => {
+    console.error(`Failed to load sloth image from: ${imageSrc}`);
+    setImageError(true);
+  };
   
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       <div className="relative">
-        {!imageError && imageSrc ? (
+        {imageSrc && !imageError ? (
           <img 
             src={imageSrc} 
             alt={`Sloth at posture stage ${stage}`}
-            className="w-full h-auto max-w-xs relative z-10" // max-w-xs for smaller size
+            className="w-full h-auto max-w-xs relative z-10" 
+            onError={handleImageError}
           />
         ) : (
           <div className="w-full h-64 max-w-xs flex flex-col items-center justify-center bg-gray-100 rounded-md relative z-10 p-4">
