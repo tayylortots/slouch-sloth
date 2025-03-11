@@ -37,12 +37,15 @@ const HomePage = () => {
             </Link>
           </Button>
           
-          <Button 
-            onClick={handleShowWelcomeGuide}
-            className="bg-purple-300 hover:bg-purple-400 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
-          >
-            Show Welcome Guide
-          </Button>
+          <div className="w-full flex flex-col items-center">
+            <Button 
+              onClick={handleShowWelcomeGuide}
+              className="bg-purple-300 hover:bg-purple-400 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
+            >
+              Show Welcome Guide
+            </Button>
+            <p className="text-sm text-purple-600 italic mt-2">This experience is better on desktop</p>
+          </div>
         </div>
       </div>
       
