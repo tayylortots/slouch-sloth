@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Progress } from '@/components/ui/progress';
 import { Check, ChevronRight, InfoIcon } from 'lucide-react';
@@ -13,6 +13,7 @@ import {
 
 const ProgressTracker = () => {
   const { stage, clicks, clicksToNextStage, totalClicks } = useSloth();
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   
   // Calculate percentage for current stage
   const calculateProgress = () => {
@@ -34,14 +35,19 @@ const ProgressTracker = () => {
       <div className="glass p-5 rounded-xl mb-4">
         <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-1">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <InfoIcon className="h-4 w-4 text-[#1A1F2C] cursor-help" />
-              </TooltipTrigger>
-              <TooltipContent>
-                <p className="text-xs">Progress is automatically saved</p>
-              </TooltipContent>
-            </Tooltip>
+            <div 
+              onClick={() => setIsTooltipOpen(!isTooltipOpen)} 
+              className="cursor-pointer transition-colors hover:text-purple-500"
+            >
+              <Tooltip open={isTooltipOpen} onOpenChange={setIsTooltipOpen}>
+                <TooltipTrigger asChild>
+                  <InfoIcon className="h-4 w-4 text-[#1A1F2C] hover:text-purple-500 transition-colors" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p className="text-xs">Progress is automatically saved</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <h3 className="font-medium text-sm text-sloth-muted">Current Progress</h3>
           </div>
           {stage < 5 ? (

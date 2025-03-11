@@ -1,13 +1,25 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Clouds from '@/components/Clouds';
 import WelcomeScreen from '@/components/WelcomeScreen';
 import { SlothProvider } from '@/context/SlothContext';
+import ReminderCountdown from '@/components/ReminderCountdown';
 
 const HomePage = () => {
   const [showWelcomeGuide, setShowWelcomeGuide] = useState(false);
+  const [hasProgress, setHasProgress] = useState(false);
+
+  useEffect(() => {
+    // Check if user has any progress saved
+    const savedStage = localStorage.getItem('slothStage');
+    const savedClicks = localStorage.getItem('slothClicks');
+    
+    if (savedStage && savedClicks) {
+      setHasProgress(true);
+    }
+  }, []);
 
   const handleShowWelcomeGuide = () => {
     setShowWelcomeGuide(true);
@@ -27,13 +39,21 @@ const HomePage = () => {
           Help Sloth fix his posture by fixing yours.
         </p>
         
+        {hasProgress && (
+          <div className="mb-4">
+            <SlothProvider>
+              <ReminderCountdown />
+            </SlothProvider>
+          </div>
+        )}
+        
         <div className="flex flex-col gap-4 items-center">
           <Button 
             asChild
             className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
           >
             <Link to="/app">
-              Start
+              {hasProgress ? "Resume" : "Start"}
             </Link>
           </Button>
           
