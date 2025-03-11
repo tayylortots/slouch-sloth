@@ -39,9 +39,9 @@ const ProgressTracker = () => {
               <TooltipTrigger asChild>
                 <div 
                   onClick={() => setIsTooltipOpen(!isTooltipOpen)} 
-                  className="cursor-pointer hover:text-purple-500 transition-colors"
+                  className="cursor-pointer transition-colors"
                 >
-                  <InfoIcon className="h-4 w-4 text-[#1A1F2C] hover:text-purple-500 transition-colors" />
+                  <InfoIcon className="h-4 w-4 text-[#1A1F2C] hover:text-purple-300 transition-colors" />
                 </div>
               </TooltipTrigger>
               <TooltipContent>

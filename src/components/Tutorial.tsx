@@ -50,22 +50,26 @@ const TutorialBubble: React.FC<TutorialBubbleProps> = ({
       let top = 0;
       let left = 0;
       
+      // Adjust offsets to ensure tooltips don't cover content
+      const horizontalOffset = 15;
+      const verticalOffset = 15;
+      
       switch (position) {
         case 'top':
-          top = targetRect.top - bubbleRect.height - 10;
+          top = targetRect.top - bubbleRect.height - verticalOffset;
           left = targetRect.left + (targetRect.width / 2) - (bubbleRect.width / 2);
           break;
         case 'bottom':
-          top = targetRect.bottom + 10;
+          top = targetRect.bottom + verticalOffset;
           left = targetRect.left + (targetRect.width / 2) - (bubbleRect.width / 2);
           break;
         case 'left':
           top = targetRect.top + (targetRect.height / 2) - (bubbleRect.height / 2);
-          left = targetRect.left - bubbleRect.width - 10;
+          left = targetRect.left - bubbleRect.width - horizontalOffset;
           break;
         case 'right':
           top = targetRect.top + (targetRect.height / 2) - (bubbleRect.height / 2);
-          left = targetRect.right + 10;
+          left = targetRect.right + horizontalOffset;
           break;
       }
       
@@ -147,7 +151,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       <div className="fixed inset-0 bg-black/20 z-40" onClick={onComplete} />
       
       {/* Reference divs that will be positioned over the actual elements */}
-      <div ref={settingsRef} className="fixed z-30" style={{ top: '2.5rem', right: '7.5rem', width: '30px', height: '30px' }} />
+      <div ref={settingsRef} className="fixed z-30" style={{ top: '2.5rem', right: '50%', transform: 'translateX(0.75rem)', width: '30px', height: '30px' }} />
       <div ref={reminderRef} className="fixed z-30" style={{ top: '6.5rem', left: '50%', transform: 'translateX(-50%)', width: '200px', height: '30px' }} />
       <div ref={progressBarRef} className="fixed z-30" style={{ bottom: '12rem', left: '50%', transform: 'translateX(-50%)', width: '200px', height: '30px' }} />
       <div ref={journeyBarRef} className="fixed z-30" style={{ bottom: '8rem', left: '50%', transform: 'translateX(-50%)', width: '200px', height: '30px' }} />
@@ -157,7 +161,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       {currentStep === 1 && (
         <TutorialBubble
           targetRef={settingsRef}
-          position="bottom"
+          position="right"
           title="Settings"
           onNext={handleNext}
           onClose={onComplete}
@@ -169,7 +173,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       {currentStep === 2 && (
         <TutorialBubble
           targetRef={reminderRef}
-          position="bottom"
+          position="right"
           title="Next Reminder"
           onNext={handleNext}
           onClose={onComplete}
@@ -181,7 +185,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       {currentStep === 3 && (
         <TutorialBubble
           targetRef={progressBarRef}
-          position="top"
+          position="right"
           title="Current Progress"
           onNext={handleNext}
           onClose={onComplete}
@@ -193,7 +197,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       {currentStep === 4 && (
         <TutorialBubble
           targetRef={journeyBarRef}
-          position="top"
+          position="right"
           title="Posture Journey"
           onNext={handleNext}
           onClose={onComplete}
@@ -205,7 +209,7 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       {currentStep === 5 && (
         <TutorialBubble
           targetRef={slothRef}
-          position="top"
+          position="right"
           title="Meet Your Posture Buddy"
           onNext={handleNext}
           isLast={true}
