@@ -29,7 +29,7 @@ const PostureNotification = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/10 animate-fade-in">
       <div 
-        className="glass rounded-2xl shadow-lg p-6 max-w-md w-full mx-4 animate-scale-up"
+        className="bg-white rounded-2xl shadow-lg p-6 max-w-md w-full mx-4 animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-col items-center">
@@ -50,14 +50,6 @@ const PostureNotification = () => {
             >
               <CheckCircle className="mr-2 h-5 w-5" />
               Fixed my posture!
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              onClick={dismissNotification}
-              className="w-full py-5 text-sm text-sloth-muted hover:text-sloth-text border-sloth-muted/20"
-            >
-              Remind me later
             </Button>
           </div>
         </div>

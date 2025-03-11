@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { Button } from '@/components/ui/button';
@@ -89,7 +90,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
           <Settings className="h-5 w-5 text-purple-400 group-hover:text-white" />
         </Button>
         
-        <DialogContent className="glass border-none max-w-sm">
+        <DialogContent className="bg-white border-none max-w-sm">
           <DialogHeader className="flex items-center justify-between">
             <DialogTitle className="flex items-center">
               <Settings className="h-4 w-4 text-sloth-primary mr-2" />
@@ -112,19 +113,33 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
                 </span>
               </div>
               
-              <Slider 
-                value={[draftInterval]} 
-                min={5} 
-                max={60} 
-                step={5}
-                onValueChange={handleIntervalChange}
-                className="mt-2"
-                disabled={draftRandomizationEnabled}
-              />
-              
-              <div className="flex justify-between mt-1 text-xs text-sloth-muted">
-                <span>5 min</span>
-                <span>60 min</span>
+              <div className={cn(
+                "transition-opacity duration-200",
+                draftRandomizationEnabled ? "opacity-50" : "opacity-100"
+              )}>
+                <Slider 
+                  value={[draftInterval]} 
+                  min={2} 
+                  max={60} 
+                  step={1}
+                  onValueChange={handleIntervalChange}
+                  className={cn(
+                    "mt-2", 
+                    draftRandomizationEnabled && "cursor-not-allowed"
+                  )}
+                  disabled={draftRandomizationEnabled}
+                />
+                
+                <div className="flex justify-between mt-1 text-xs text-sloth-muted">
+                  <span>2 min</span>
+                  <span>60 min</span>
+                </div>
+                
+                {draftRandomizationEnabled && (
+                  <p className="text-xs text-red-500 mt-2 text-center">
+                    <strong>Note:</strong> Slider is disabled when randomization is on
+                  </p>
+                )}
               </div>
             </div>
             

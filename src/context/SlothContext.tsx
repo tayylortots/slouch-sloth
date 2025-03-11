@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -82,7 +81,16 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return currentStage === '5' && !hasReachedFinalStage;
   });
   
-  const [nextReminderTime, setNextReminderTime] = useState<number | null>(null);
+  const [nextReminderTime, setNextReminderTime] = useState<number | null>(() => {
+    const savedNextReminderTime = localStorage.getItem('nextReminderTime');
+    if (savedNextReminderTime) {
+      const parsedTime = parseInt(savedNextReminderTime);
+      const now = new Date().getTime();
+      // If saved time is in the future, use it; otherwise, return null
+      return parsedTime > now ? parsedTime : null;
+    }
+    return null;
+  });
   
   const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
   
@@ -93,13 +101,43 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('notificationInterval', String(notificationInterval));
     localStorage.setItem('soundEnabled', String(soundEnabled));
     localStorage.setItem('randomizationEnabled', String(randomizationEnabled));
-  }, [stage, clicks, totalClicks, notificationInterval, soundEnabled, randomizationEnabled]);
+    
+    // Save next reminder time to localStorage
+    if (nextReminderTime) {
+      localStorage.setItem('nextReminderTime', String(nextReminderTime));
+    } else {
+      localStorage.removeItem('nextReminderTime');
+    }
+  }, [stage, clicks, totalClicks, notificationInterval, soundEnabled, randomizationEnabled, nextReminderTime]);
   
   const getRandomInterval = () => {
     return Math.floor(Math.random() * (120 - 25 + 1)) + 25; // Random between 25 and 120 minutes
   };
   
   useEffect(() => {
+    // Skip setup if there's already a valid timer in progress
+    if (nextReminderTime) {
+      const now = new Date().getTime();
+      if (nextReminderTime > now) {
+        // Calculate remaining time
+        const timeoutDuration = nextReminderTime - now;
+        
+        // Set a new timer for the remaining time
+        const timerId = setTimeout(() => {
+          triggerNotification(false);
+          setNextReminderTime(null);
+        }, timeoutDuration);
+        
+        setCurrentTimer(timerId);
+        
+        // Clean up function
+        return () => {
+          if (timerId) clearTimeout(timerId);
+        };
+      }
+    }
+    
+    // Otherwise, set up a new timer if needed
     if (currentTimer) {
       clearTimeout(currentTimer);
     }

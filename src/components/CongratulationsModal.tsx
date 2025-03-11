@@ -26,7 +26,7 @@ const CongratulationsModal = () => {
       <Confetti active={showConfetti} />
       
       <Dialog open={showFinalCongratulations} onOpenChange={handleDialogClose}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md bg-white">
           <DialogHeader className="text-center">
             <div className="mx-auto my-2 w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center">
               <Trophy className="h-8 w-8 text-purple-500" />
