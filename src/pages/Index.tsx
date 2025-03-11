@@ -1,5 +1,5 @@
 
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SlothProvider, useSloth } from '@/context/SlothContext';
 import SlothIllustration from '@/components/SlothIllustration';
 import PostureNotification from '@/components/PostureNotification';
@@ -11,6 +11,7 @@ import CongratulationsModal from '@/components/CongratulationsModal';
 import Confetti from '@/components/Confetti';
 import ReminderCountdown from '@/components/ReminderCountdown';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import Tutorial from '@/components/Tutorial';
 
 // Function to preload images to avoid flicker on stage change
 const preloadImages = () => {
@@ -34,6 +35,15 @@ const preloadImages = () => {
 // Inner component to access context
 const IndexContent = () => {
   const { celebrating } = useSloth();
+  const [showTutorial, setShowTutorial] = useState(() => {
+    return localStorage.getItem('hasSeenWelcome') === 'true' && 
+           localStorage.getItem('hasSeenTutorial') !== 'true';
+  });
+  
+  const completeTutorial = () => {
+    setShowTutorial(false);
+    localStorage.setItem('hasSeenTutorial', 'true');
+  };
   
   return (
     <TooltipProvider>
@@ -67,6 +77,10 @@ const IndexContent = () => {
         <CongratulationsModal />
         
         <Confetti active={celebrating} />
+        
+        {showTutorial && (
+          <Tutorial onComplete={completeTutorial} />
+        )}
       </div>
     </TooltipProvider>
   );

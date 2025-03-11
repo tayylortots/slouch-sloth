@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useSloth } from '@/context/SlothContext';
-import { ArrowRight, Bell, Check, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Bell, Check, Volume2, VolumeX, Zap } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 
 interface WelcomeScreenProps {
@@ -69,46 +69,72 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
       <div className="max-w-md w-full mx-4 animate-fade-in">
         {currentStep === 1 && (
           <>
-            <div className="text-center mb-10">
+            <div className="text-center mb-8">
               <div className="h-20 w-20 rounded-full bg-sloth-accent inline-flex items-center justify-center mb-6">
                 <Bell className="h-10 w-10 text-sloth-primary animate-pulse-subtle" />
               </div>
               
-              <h1 className="text-2xl font-medium mb-2">Welcome to Slouch Sloth</h1>
-              <p className="text-sloth-muted">Meet your new posture buddy</p>
+              <h1 className="text-2xl font-bold mb-2 text-sloth-primary">Welcome to Slouch Sloth! 🦥</h1>
+              <p className="text-sloth-muted">Your new posture buddy is here to help</p>
             </div>
             
-            <div className="glass rounded-2xl p-6 mb-8">
-              <p className="mb-6 leading-relaxed">
-                Periodically, you'll get a notification with a sound, reminding you to fix Sloth's posture! 
-                When you click the 'Fixed my Posture!' button from this pop-up, you'll see Sloth fix his posture too.
+            <div className="bg-white rounded-2xl p-6 mb-8 shadow-sm">
+              <div className="flex gap-6 mb-6">
+                <div className="flex-1 bg-purple-50 p-4 rounded-lg text-center">
+                  <Zap className="h-8 w-8 text-purple-400 mx-auto mb-2" />
+                  <h3 className="font-medium text-sm">Get Reminders</h3>
+                </div>
+                <div className="flex-1 bg-purple-50 p-4 rounded-lg text-center">
+                  <Bell className="h-8 w-8 text-purple-400 mx-auto mb-2" />
+                  <h3 className="font-medium text-sm">Fix Posture</h3>
+                </div>
+                <div className="flex-1 bg-purple-50 p-4 rounded-lg text-center">
+                  <Check className="h-8 w-8 text-purple-400 mx-auto mb-2" />
+                  <h3 className="font-medium text-sm">Evolve Sloth</h3>
+                </div>
+              </div>
+              
+              <h3 className="font-medium mb-3 text-sloth-primary">How It Works:</h3>
+              <p className="mb-5 leading-relaxed">
+                You'll get reminders to fix your posture. Each time you respond, 
+                Sloth will gradually improve his posture too!
               </p>
               
-              <div className="text-sloth-muted text-sm">
-                <p className="font-medium mb-2">Sloth's Posture Journey:</p>
-                <ul className="space-y-3">
-                  {[1, 2, 3, 4, 5].map((stage) => (
-                    <li key={stage} className="flex items-center">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center mr-3 ${
-                        stage === 1 ? 'bg-sloth-primary text-white' : 'bg-sloth-accent/50 text-sloth-muted'
-                      }`}>
-                        {stage === 1 ? <Check className="h-3.5 w-3.5" /> : stage}
-                      </div>
-                      <span>
-                        Stage {stage}: {stage === 1 ? 'Starting point (very hunched)' : 
-                        stage === 5 ? 'Perfect posture' : `Less hunched than stage ${stage-1}`}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="bg-purple-50 p-4 rounded-lg">
+                <h3 className="font-medium mb-2 text-sloth-primary">Sloth's Posture Journey:</h3>
+                <div className="flex justify-between items-center">
+                  <div className="text-center">
+                    <div className="text-xs font-medium mb-1">Stage 1</div>
+                    <div className="h-16 w-16 rounded-lg bg-white p-1 shadow-sm">
+                      <img src="/lovable-uploads/Stage_1.png" alt="Stage 1" className="h-full w-full object-contain" />
+                    </div>
+                    <div className="text-xs mt-1">Very slouched</div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-purple-300" />
+                  <div className="text-center">
+                    <div className="text-xs font-medium mb-1">Stage 3</div>
+                    <div className="h-16 w-16 rounded-lg bg-white p-1 shadow-sm">
+                      <img src="/lovable-uploads/Stage_3.png" alt="Stage 3" className="h-full w-full object-contain" />
+                    </div>
+                    <div className="text-xs mt-1">Improving</div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-purple-300" />
+                  <div className="text-center">
+                    <div className="text-xs font-medium mb-1">Stage 5</div>
+                    <div className="h-16 w-16 rounded-lg bg-white p-1 shadow-sm">
+                      <img src="/lovable-uploads/Stage_5.png" alt="Stage 5" className="h-full w-full object-contain" />
+                    </div>
+                    <div className="text-xs mt-1">Perfect!</div>
+                  </div>
+                </div>
               </div>
             </div>
             
             <Button 
               onClick={goToNextStep}
-              className="w-full py-6 bg-sloth-primary hover:bg-sloth-primary/90 text-lg"
+              className="w-full py-6 bg-sloth-primary hover:bg-sloth-primary/90 text-lg font-medium rounded-xl"
             >
-              Next
+              Let's Get Started
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </>
@@ -116,7 +142,7 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
         
         {currentStep === 2 && (
           <>
-            <div className="text-center mb-10">
+            <div className="text-center mb-8">
               <div className="h-20 w-20 rounded-full bg-sloth-accent inline-flex items-center justify-center mb-6">
                 {soundEnabled ? (
                   <Volume2 className="h-10 w-10 text-sloth-primary animate-pulse-subtle" />
@@ -125,32 +151,50 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
                 )}
               </div>
               
-              <h1 className="text-2xl font-medium mb-2">Enable Pop-Ups and Sound</h1>
-              <p className="text-sloth-muted">This is just to confirm that you're open to sound notifications! You're welcome to adjust settings later.</p>
+              <h1 className="text-2xl font-bold mb-2 text-sloth-primary">Enable Notifications</h1>
+              <p className="text-sloth-muted">Sloth will make a sound when it's time to check your posture!</p>
             </div>
             
-            <div className="glass rounded-2xl p-6 mb-8">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
+            <div className="bg-white rounded-2xl p-6 mb-8 shadow-sm">
+              <div className="flex items-center justify-between p-4 bg-purple-50 rounded-lg">
+                <div className="flex items-center space-x-3">
                   {soundEnabled ? (
-                    <Volume2 className="h-5 w-5 text-sloth-primary" />
+                    <Volume2 className="h-6 w-6 text-sloth-primary" />
                   ) : (
-                    <VolumeX className="h-5 w-5 text-sloth-muted" />
+                    <VolumeX className="h-6 w-6 text-sloth-muted" />
                   )}
-                  <span className="font-medium">{soundEnabled ? 'Sound enabled' : 'Sound disabled'}</span>
+                  <div>
+                    <h3 className="font-medium">{soundEnabled ? 'Sound enabled' : 'Sound disabled'}</h3>
+                    <p className="text-xs text-sloth-muted">You can change this later in settings</p>
+                  </div>
                 </div>
                 <Switch 
                   checked={soundEnabled}
                   onCheckedChange={handleSoundToggle}
                 />
               </div>
+              
+              <div className="mt-6 text-center">
+                <Button 
+                  onClick={() => {
+                    if (soundEnabled) {
+                      triggerNotification(true);
+                    }
+                  }}
+                  variant="outline-purple"
+                  className="mb-2"
+                >
+                  Test Notification
+                </Button>
+                <p className="text-xs text-sloth-muted">Click to hear what the notification sounds like</p>
+              </div>
             </div>
             
             <Button 
               onClick={dismissWelcome}
-              className="w-full py-6 bg-sloth-primary hover:bg-sloth-primary/90 text-lg"
+              className="w-full py-6 bg-sloth-primary hover:bg-sloth-primary/90 text-lg font-medium rounded-xl"
             >
-              Get Started
+              Start My Posture Journey
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </>
