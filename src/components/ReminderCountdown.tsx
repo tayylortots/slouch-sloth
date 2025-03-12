@@ -2,13 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { ClockIcon } from 'lucide-react';
-import { useMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { DevicesMobileIcon } from '@/components/ui/DevicesMobileIcon';
 
 const ReminderCountdown = () => {
   const { notificationInterval, randomizationEnabled, nextReminderTime } = useSloth();
   const [timeRemaining, setTimeRemaining] = useState<number | null>(null);
-  const isMobile = useMobile();
+  const isMobile = useIsMobile();
   
   useEffect(() => {
     // If there's no next reminder time, don't show countdown
