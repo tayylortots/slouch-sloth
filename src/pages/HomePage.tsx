@@ -71,7 +71,7 @@ const HomePage = () => {
             >
               Show Welcome Guide
             </Button>
-            <p className="text-xs text-sloth-muted mt-2">This experience is better on desktop</p>
+            <p className="text-xs text-sloth-muted mt-2">This is a desktop experience</p>
           </div>
         </div>
       </div>
