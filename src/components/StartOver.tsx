@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { RefreshCcw } from 'lucide-react';
 import { useSloth } from '@/context/SlothContext';
+import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   AlertDialog,
@@ -17,12 +18,26 @@ import {
 import { Button } from '@/components/ui/button';
 
 const StartOver = ({ className }: { className?: string }) => {
-  const { resetProgress } = useSloth();
+  const { resetProgress, resetTimer } = useSloth();
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   
   const handleReset = () => {
+    // Reset the progress
     resetProgress();
+    
+    // Reset the timer
+    resetTimer();
+    
+    // Reset welcome and tutorial flags
+    localStorage.removeItem('hasSeenWelcome');
+    localStorage.removeItem('hasSeenTutorial');
+    
+    // Close the dialog
     setOpen(false);
+    
+    // Navigate to home page
+    navigate('/');
   };
   
   return (

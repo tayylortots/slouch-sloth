@@ -52,7 +52,7 @@ const ProgressTracker = () => {
           </div>
           {stage < 5 ? (
             <span className="text-xs font-medium px-2 py-1 rounded-full bg-sloth-accent text-sloth-primary">
-              {clicks} / {clicks + clicksToNextStage} clicks
+              {clicks} / {clicks + clicksToNextStage} fixes
             </span>
           ) : (
             <span className="text-xs font-medium px-2 py-1 rounded-full bg-sloth-accent text-sloth-primary">

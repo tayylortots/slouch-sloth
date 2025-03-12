@@ -69,6 +69,12 @@ const Confetti: React.FC<ConfettiProps> = ({ active, duration = 5000 }) => {
       
       return () => clearTimeout(timer);
     }
+    
+    // Clear confetti if active is set to false
+    if (!active && isActive) {
+      setIsActive(false);
+      setPieces([]);
+    }
   }, [active, isActive, duration]);
   
   // Animate confetti pieces

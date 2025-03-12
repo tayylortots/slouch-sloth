@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { useSloth } from '@/context/SlothContext';
 import { 
   Bell, 
   Settings, 
@@ -134,15 +135,33 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const journeyBarRef = useRef<HTMLDivElement>(null);
   const slothRef = useRef<HTMLDivElement>(null);
+  const { triggerNotification } = useSloth();
   
   const totalSteps = 5;
   
   const handleNext = () => {
     if (currentStep >= totalSteps) {
+      // After tutorial is complete, trigger the first notification
+      setTimeout(() => {
+        triggerNotification(false);
+      }, 3000);
       onComplete();
     } else {
       setCurrentStep(prev => prev + 1);
     }
+  };
+  
+  // Highlight the current element being described
+  const getHighlightStyle = (elementRef: React.RefObject<HTMLElement>) => {
+    if (!elementRef.current) return {};
+    
+    const rect = elementRef.current.getBoundingClientRect();
+    return {
+      top: `${rect.top - 8}px`,
+      left: `${rect.left - 8}px`,
+      width: `${rect.width + 16}px`, 
+      height: `${rect.height + 16}px`
+    };
   };
   
   return (
@@ -156,6 +175,42 @@ const Tutorial: React.FC<TutorialProps> = ({ onComplete }) => {
       <div ref={progressBarRef} className="fixed z-30" style={{ bottom: '12rem', left: '50%', transform: 'translateX(-50%)', width: '200px', height: '30px' }} />
       <div ref={journeyBarRef} className="fixed z-30" style={{ bottom: '8rem', left: '50%', transform: 'translateX(-50%)', width: '200px', height: '30px' }} />
       <div ref={slothRef} className="fixed z-30" style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '200px', height: '200px' }} />
+      
+      {/* Highlight for the current element */}
+      {currentStep === 1 && (
+        <div 
+          className="fixed z-45 rounded-md border-2 border-purple-400 bg-purple-100/30 animate-pulse"
+          style={getHighlightStyle(settingsRef)}
+        />
+      )}
+      
+      {currentStep === 2 && (
+        <div 
+          className="fixed z-45 rounded-md border-2 border-purple-400 bg-purple-100/30 animate-pulse"
+          style={getHighlightStyle(reminderRef)}
+        />
+      )}
+      
+      {currentStep === 3 && (
+        <div 
+          className="fixed z-45 rounded-md border-2 border-purple-400 bg-purple-100/30 animate-pulse"
+          style={getHighlightStyle(progressBarRef)}
+        />
+      )}
+      
+      {currentStep === 4 && (
+        <div 
+          className="fixed z-45 rounded-md border-2 border-purple-400 bg-purple-100/30 animate-pulse"
+          style={getHighlightStyle(journeyBarRef)}
+        />
+      )}
+      
+      {currentStep === 5 && (
+        <div 
+          className="fixed z-45 rounded-md border-2 border-purple-400 bg-purple-100/30 animate-pulse"
+          style={getHighlightStyle(slothRef)}
+        />
+      )}
       
       {/* Tutorial bubbles */}
       {currentStep === 1 && (

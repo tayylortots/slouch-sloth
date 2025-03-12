@@ -2,10 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { useSloth } from '@/context/SlothContext';
 import { ClockIcon } from 'lucide-react';
+import { useMobile } from '@/hooks/use-mobile';
+import { DevicesMobileIcon } from '@/components/ui/DevicesMobileIcon';
 
 const ReminderCountdown = () => {
   const { notificationInterval, randomizationEnabled, nextReminderTime } = useSloth();
   const [timeRemaining, setTimeRemaining] = useState<number | null>(null);
+  const isMobile = useMobile();
   
   useEffect(() => {
     // If there's no next reminder time, don't show countdown
@@ -33,11 +36,6 @@ const ReminderCountdown = () => {
     return () => clearInterval(interval);
   }, [nextReminderTime]);
   
-  // If notifications are disabled or we don't have time data yet
-  if (notificationInterval <= 0 || timeRemaining === null) {
-    return null;
-  }
-  
   // Format the time remaining
   const formatTimeRemaining = () => {
     if (timeRemaining <= 0) return "Reminder coming soon";
@@ -50,9 +48,21 @@ const ReminderCountdown = () => {
   };
   
   return (
-    <div className="flex items-center justify-center text-sloth-muted mt-2 mb-4 text-sm max-w-3xl mx-auto w-full">
-      <ClockIcon className="h-4 w-4 mr-1.5 inline-block" />
-      <span>{formatTimeRemaining()}</span>
+    <div className="flex flex-col items-center justify-center text-sloth-muted mt-2 mb-4 text-sm max-w-3xl mx-auto w-full">
+      {isMobile && (
+        <div className="flex items-center justify-center text-yellow-600 mb-2 bg-yellow-100 px-3 py-1 rounded-full text-xs">
+          <DevicesMobileIcon className="h-3 w-3 mr-1 inline-block" />
+          <span>This experience is better on desktop</span>
+        </div>
+      )}
+      
+      {/* Only render the timer if notifications are enabled and we have time data */}
+      {notificationInterval > 0 && timeRemaining !== null && (
+        <div className="flex items-center justify-center">
+          <ClockIcon className="h-4 w-4 mr-1.5 inline-block" />
+          <span>{formatTimeRemaining()}</span>
+        </div>
+      )}
     </div>
   );
 };

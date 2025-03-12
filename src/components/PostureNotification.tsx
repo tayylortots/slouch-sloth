@@ -8,8 +8,23 @@ const PostureNotification = () => {
   const { 
     showNotification, 
     dismissNotification, 
-    fixPosture
+    fixPosture,
+    pauseTimer,
+    resumeTimer
   } = useSloth();
+
+  // Pause timer when notification shows and resume when dismissed
+  useEffect(() => {
+    if (showNotification) {
+      pauseTimer();
+    }
+    
+    return () => {
+      if (showNotification) {
+        resumeTimer();
+      }
+    };
+  }, [showNotification, pauseTimer, resumeTimer]);
 
   // Escape key to dismiss
   useEffect(() => {

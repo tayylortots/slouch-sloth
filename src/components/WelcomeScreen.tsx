@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useSloth } from '@/context/SlothContext';
-import { ArrowRight, Bell, Check, Volume2, VolumeX, Zap } from 'lucide-react';
+import { ArrowRight, Bell, Check, Volume2, VolumeX, Zap, Clock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
+import { Slider } from '@/components/ui/slider';
 
 interface WelcomeScreenProps {
   onClose?: () => void;
@@ -16,11 +17,22 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
   
   const [currentStep, setCurrentStep] = useState(1);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [intervalValue, setIntervalValue] = useState(30); // Default 30 minutes
   
-  const { triggerNotification, setSoundNotifications } = useSloth();
+  const { 
+    triggerNotification, 
+    setSoundNotifications, 
+    setNotificationInterval 
+  } = useSloth();
   
   const goToNextStep = () => {
-    setCurrentStep(2);
+    if (currentStep === 1) {
+      setCurrentStep(2);
+    } else if (currentStep === 2) {
+      setCurrentStep(3);
+    } else {
+      dismissWelcome();
+    }
   };
   
   const handleSoundToggle = (checked: boolean) => {
@@ -28,19 +40,24 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
     setSoundNotifications(checked);
   };
   
+  const handleIntervalChange = (value: number[]) => {
+    setIntervalValue(value[0]);
+  };
+  
   const dismissWelcome = () => {
     localStorage.setItem('hasSeenWelcome', 'true');
     setHasSeenWelcome(true);
+    
+    // Apply the selected interval
+    setNotificationInterval(intervalValue);
     
     // Call onClose if provided
     if (onClose) {
       onClose();
     }
     
-    // Trigger first notification after a short delay
-    setTimeout(() => {
-      triggerNotification();
-    }, 3000);
+    // Trigger first notification after the tutorial is complete
+    // The timer will now start after the tutorial is completed
   };
   
   // This function is used to manually show the welcome screen
@@ -49,6 +66,7 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
     setHasSeenWelcome(false);
     setCurrentStep(1);
     setSoundEnabled(true);
+    setIntervalValue(30);
   };
   
   // Expose the reset function to the window object
@@ -141,6 +159,54 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
         )}
         
         {currentStep === 2 && (
+          <>
+            <div className="text-center mb-8">
+              <div className="h-20 w-20 rounded-full bg-sloth-accent inline-flex items-center justify-center mb-6">
+                <Clock className="h-10 w-10 text-sloth-primary animate-pulse-subtle" />
+              </div>
+              
+              <h1 className="text-2xl font-bold mb-2 text-sloth-primary">Set Reminder Interval</h1>
+              <p className="text-sloth-muted">How often would you like to receive posture reminders?</p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-6 mb-8 shadow-sm">
+              <div className="p-4 bg-purple-50 rounded-lg mb-4">
+                <div className="mb-6">
+                  <h3 className="font-medium text-base mb-4 text-sloth-primary">Reminder Interval</h3>
+                  <Slider
+                    defaultValue={[intervalValue]}
+                    min={5}
+                    max={120}
+                    step={5}
+                    onValueChange={handleIntervalChange}
+                    className="bg-sloth-accent"
+                  />
+                  <div className="flex justify-between mt-2 text-sm text-sloth-muted">
+                    <span>5 min</span>
+                    <span>120 min</span>
+                  </div>
+                </div>
+                
+                <div className="text-center mb-2">
+                  <span className="font-medium text-xl text-sloth-primary">{intervalValue} minutes</span>
+                </div>
+                <p className="text-xs text-center text-sloth-muted">
+                  You can change this later in settings
+                </p>
+              </div>
+            </div>
+            
+            <Button 
+              onClick={goToNextStep}
+              className="w-full py-6 bg-sloth-primary hover:bg-sloth-primary/90 text-lg font-medium rounded-xl"
+            >
+              Continue
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </>
+        )}
+        
+        {currentStep === 3 && (
           <>
             <div className="text-center mb-8">
               <div className="h-20 w-20 rounded-full bg-sloth-accent inline-flex items-center justify-center mb-6">
