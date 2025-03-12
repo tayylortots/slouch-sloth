@@ -10,11 +10,17 @@ import ReminderCountdown from '@/components/ReminderCountdown';
 const HomePage = () => {
   const [showWelcomeGuide, setShowWelcomeGuide] = useState(false);
   const [hasProgress, setHasProgress] = useState(false);
+  const [isFirstRun, setIsFirstRun] = useState(true);
 
   useEffect(() => {
     // Check if user has any progress saved
     const savedStage = localStorage.getItem('slothStage');
     const savedClicks = localStorage.getItem('slothClicks');
+    const hasSeenWelcome = localStorage.getItem('hasSeenWelcome') === 'true';
+    const hasSeenTutorial = localStorage.getItem('hasSeenTutorial') === 'true';
+    
+    // Set first run status - it's a first run if user hasn't seen welcome or tutorial
+    setIsFirstRun(!hasSeenWelcome || !hasSeenTutorial);
     
     if (savedStage && savedClicks) {
       setHasProgress(true);
@@ -39,7 +45,8 @@ const HomePage = () => {
           Help Sloth fix his posture by fixing yours.
         </p>
         
-        {hasProgress && (
+        {/* Only show timer if it's not first run and has progress */}
+        {hasProgress && !isFirstRun && (
           <div className="mb-4">
             <SlothProvider>
               <ReminderCountdown />
@@ -53,7 +60,7 @@ const HomePage = () => {
             className="bg-purple-400 hover:bg-purple-500 text-white px-10 py-6 text-lg rounded-full font-semibold w-full"
           >
             <Link to="/app">
-              {hasProgress ? "Resume" : "Start"}
+              {hasProgress && !isFirstRun ? "Resume" : "Start"}
             </Link>
           </Button>
           
