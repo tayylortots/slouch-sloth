@@ -56,8 +56,13 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
       onClose();
     }
     
-    // Trigger first notification after the tutorial is complete
-    // The timer will now start after the tutorial is completed
+    // Don't set hasSeenTutorial here so the tutorial shows after welcome
+    // localStorage.setItem('hasSeenTutorial', 'true'); - removed
+    
+    // Force reload the page to make sure the tutorial shows
+    if (!onClose) {
+      window.location.href = '/app';
+    }
   };
   
   // This function is used to manually show the welcome screen

@@ -35,10 +35,17 @@ const preloadImages = () => {
 // Inner component to access context
 const IndexContent = () => {
   const { celebrating } = useSloth();
-  const [showTutorial, setShowTutorial] = useState(() => {
-    return localStorage.getItem('hasSeenWelcome') === 'true' && 
-           localStorage.getItem('hasSeenTutorial') !== 'true';
-  });
+  const [showTutorial, setShowTutorial] = useState(false);
+  
+  useEffect(() => {
+    // Check if the user has seen the welcome screen but not the tutorial
+    const hasSeenWelcome = localStorage.getItem('hasSeenWelcome') === 'true';
+    const hasSeenTutorial = localStorage.getItem('hasSeenTutorial') === 'true';
+    
+    if (hasSeenWelcome && !hasSeenTutorial) {
+      setShowTutorial(true);
+    }
+  }, []);
   
   const completeTutorial = () => {
     setShowTutorial(false);
