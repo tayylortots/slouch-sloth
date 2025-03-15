@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useSloth } from '@/context/SlothContext';
@@ -48,7 +47,7 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
     localStorage.setItem('hasSeenWelcome', 'true');
     setHasSeenWelcome(true);
     
-    // Apply the selected interval
+    // Apply the selected interval - this will now automatically reset the timer
     setNotificationInterval(intervalValue);
     
     // Call onClose if provided
@@ -56,17 +55,12 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
       onClose();
     }
     
-    // Don't set hasSeenTutorial here so the tutorial shows after welcome
-    // localStorage.setItem('hasSeenTutorial', 'true'); - removed
-    
     // Force reload the page to make sure the tutorial shows
     if (!onClose) {
       window.location.href = '/app';
     }
   };
   
-  // This function is used to manually show the welcome screen
-  // even if the user has seen it before
   const resetAndShowWelcome = () => {
     setHasSeenWelcome(false);
     setCurrentStep(1);
@@ -74,7 +68,6 @@ const WelcomeScreen = ({ onClose }: WelcomeScreenProps) => {
     setIntervalValue(30);
   };
   
-  // Expose the reset function to the window object
   React.useEffect(() => {
     // @ts-ignore
     window.resetWelcomeScreen = resetAndShowWelcome;

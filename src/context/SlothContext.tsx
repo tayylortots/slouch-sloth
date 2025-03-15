@@ -103,6 +103,40 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
            localStorage.getItem('hasSeenTutorial') === 'true';
   };
   
+  const setNotificationIntervalWithReset = (minutes: number) => {
+    setNotificationInterval(minutes);
+    
+    // Reset the timer immediately when interval changes
+    if (currentTimer) {
+      clearTimeout(currentTimer);
+      setCurrentTimer(null);
+    }
+    
+    setNextReminderTime(null);
+    setPausedTimeRemaining(null);
+    setIsTimerPaused(false);
+    
+    // Immediately setup a new timer with the new interval
+    // This will trigger the useEffect that sets up the timer
+  };
+  
+  const setRandomizationEnabledWithReset = (enabled: boolean) => {
+    setRandomizationEnabled(enabled);
+    
+    // Reset the timer immediately when randomization setting changes
+    if (currentTimer) {
+      clearTimeout(currentTimer);
+      setCurrentTimer(null);
+    }
+    
+    setNextReminderTime(null);
+    setPausedTimeRemaining(null);
+    setIsTimerPaused(false);
+    
+    // Immediately setup a new timer with the new settings
+    // This will trigger the useEffect that sets up the timer
+  };
+  
   useEffect(() => {
     localStorage.setItem('slothStage', String(stage));
     localStorage.setItem('slothClicks', String(clicks));
@@ -357,13 +391,13 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         triggerNotification,
         celebrating,
         notificationInterval,
-        setNotificationInterval,
+        setNotificationInterval: setNotificationIntervalWithReset,
         isEvolutionAnimating,
         soundEnabled,
         setSoundNotifications,
         resetProgress,
         randomizationEnabled,
-        setRandomizationEnabled,
+        setRandomizationEnabled: setRandomizationEnabledWithReset,
         showFinalCongratulations,
         dismissFinalCongratulations,
         isTestNotification,
