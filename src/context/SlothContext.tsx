@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from "sonner";
 
@@ -92,7 +91,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (savedNextReminderTime) {
       const parsedTime = parseInt(savedNextReminderTime);
       const now = new Date().getTime();
-      // If saved time is in the future, use it; otherwise, return null
       return parsedTime > now ? parsedTime : null;
     }
     return null;
@@ -100,7 +98,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   const clicksToNextStage = stage < 5 ? stageThresholds[stage] - clicks : 0;
   
-  // Important: Only start timers after welcome screen and tutorial are complete
   const shouldStartTimer = () => {
     return localStorage.getItem('hasSeenWelcome') === 'true' && 
            localStorage.getItem('hasSeenTutorial') === 'true';
@@ -114,7 +111,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('soundEnabled', String(soundEnabled));
     localStorage.setItem('randomizationEnabled', String(randomizationEnabled));
     
-    // Save next reminder time to localStorage
     if (nextReminderTime) {
       localStorage.setItem('nextReminderTime', String(nextReminderTime));
     } else {
@@ -123,16 +119,14 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [stage, clicks, totalClicks, notificationInterval, soundEnabled, randomizationEnabled, nextReminderTime]);
   
   const getRandomInterval = () => {
-    return Math.floor(Math.random() * (120 - 25 + 1)) + 25; // Random between 25 and 120 minutes
+    return Math.floor(Math.random() * (30 - 2 + 1)) + 2; // Random between 2 and 30 minutes
   };
   
-  // Timer pause and resume functions
   const pauseTimer = () => {
     if (currentTimer && nextReminderTime && !isTimerPaused) {
       clearTimeout(currentTimer);
       setCurrentTimer(null);
       
-      // Calculate remaining time
       const now = new Date().getTime();
       const remaining = nextReminderTime - now;
       
@@ -145,7 +139,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   
   const resumeTimer = () => {
     if (isTimerPaused && pausedTimeRemaining !== null) {
-      // Set a new timer with the remaining time
       const timerId = setTimeout(() => {
         triggerNotification(false);
         setNextReminderTime(null);
@@ -153,7 +146,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       
       setCurrentTimer(timerId);
       
-      // Update next reminder time
       const now = new Date().getTime();
       setNextReminderTime(now + pausedTimeRemaining);
       
@@ -171,25 +163,18 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setNextReminderTime(null);
     setPausedTimeRemaining(null);
     setIsTimerPaused(false);
-    
-    // Don't automatically start a new timer - this will happen 
-    // after the welcome and tutorial are complete
   };
   
   useEffect(() => {
-    // Skip if timer is paused or we shouldn't start timers yet
     if (isTimerPaused || !shouldStartTimer()) {
       return;
     }
     
-    // Skip setup if there's already a valid timer in progress
     if (nextReminderTime) {
       const now = new Date().getTime();
       if (nextReminderTime > now) {
-        // Calculate remaining time
         const timeoutDuration = nextReminderTime - now;
         
-        // Set a new timer for the remaining time
         const timerId = setTimeout(() => {
           triggerNotification(false);
           setNextReminderTime(null);
@@ -197,14 +182,12 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         
         setCurrentTimer(timerId);
         
-        // Clean up function
         return () => {
           if (timerId) clearTimeout(timerId);
         };
       }
     }
     
-    // Otherwise, set up a new timer if needed
     if (currentTimer) {
       clearTimeout(currentTimer);
     }
@@ -217,18 +200,20 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     let timeoutDuration;
     
     if (randomizationEnabled) {
-      timeoutDuration = getRandomInterval() * 60 * 1000; // Convert random minutes to milliseconds
+      timeoutDuration = getRandomInterval() * 60 * 1000;
       console.log(`Set random reminder for ${timeoutDuration / 60 / 1000} minutes`);
     } else {
-      timeoutDuration = notificationInterval * 60 * 1000; // Convert fixed minutes to milliseconds
+      timeoutDuration = notificationInterval * 60 * 1000;
     }
     
     const nextTime = new Date().getTime() + timeoutDuration;
     setNextReminderTime(nextTime);
     
     const timerId = setTimeout(() => {
-      triggerNotification(false);
-      setNextReminderTime(null);
+      if (shouldStartTimer()) {
+        triggerNotification(false);
+        setNextReminderTime(null);
+      }
     }, timeoutDuration);
     
     setCurrentTimer(timerId);
@@ -247,7 +232,7 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     
     try {
       const audio = new Audio('/notification.mp3');
-      audio.volume = 0.7; // Set volume to 70%
+      audio.volume = 0.7;
       
       console.log('Attempting to play notification sound');
       
@@ -272,6 +257,10 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
   
   const triggerNotification = (isTest: boolean = true) => {
+    if (!isTest && !shouldStartTimer()) {
+      return;
+    }
+    
     if (isTest) {
       playNotificationSound();
       toast.success("Posture Check! Test notification works correctly.", {
@@ -285,9 +274,6 @@ export const SlothProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsTestNotification(false);
     setShowNotification(true);
     playNotificationSound();
-    
-    // When notification is shown, timer logic will be handled
-    // in the pauseTimer and resumeTimer functions
   };
   
   const dismissNotification = () => {

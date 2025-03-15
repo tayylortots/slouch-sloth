@@ -156,7 +156,7 @@ const SettingsDropdown = ({ className }: SettingsDropdownProps) => {
               </div>
               {draftRandomizationEnabled && (
                 <p className="text-xs text-sloth-muted mt-1 ml-6">
-                  Random intervals between 25 minutes and 2 hours
+                  Random intervals between 2 minutes and 30 minutes
                 </p>
               )}
             </div>
